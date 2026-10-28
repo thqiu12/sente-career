@@ -38,14 +38,19 @@ export function Process() {
             {/* left green panel — deck "目录" style */}
             <div className="relative overflow-hidden bg-green p-10 text-ink sm:p-12 lg:p-14">
               <CheckerWave
-                className="pointer-events-none absolute -bottom-10 -right-10 h-[260px] w-auto opacity-[0.14]"
-                color="var(--color-ink)"
+                className="pointer-events-none absolute -bottom-12 -right-12 h-[300px] w-auto opacity-40"
+                color="var(--color-canvas)"
                 lanes={5}
               />
-              <p className="relative font-display text-[12.5px] font-extrabold tracking-[0.2em] text-ink/70">
-                THE PATH
-              </p>
-              <h2 className="relative mt-6 text-[clamp(1.9rem,3.4vw,2.8rem)] font-black leading-[1.14]">
+              <div className="relative flex items-end gap-4">
+                <span aria-hidden className="font-display text-[64px] font-black leading-[0.8] tracking-display sm:text-[84px]">
+                  07
+                </span>
+                <span className="pb-1 text-[15px] font-bold tracking-[0.08em] text-ink/70">
+                  服务流程
+                </span>
+              </div>
+              <h2 className="relative mt-7 text-[clamp(2rem,3.6vw,3rem)] font-black leading-[1.12]">
                 从一次咨询,
                 <br />
                 到一纸内定。
@@ -61,7 +66,7 @@ export function Process() {
             </div>
 
             {/* right white card — numbered agenda */}
-            <ol className="bg-canvas p-8 sm:p-10 lg:p-12">
+            <ol className="bg-canvas p-8 sm:p-10 lg:p-14">
               {steps.map((s, i) => (
                 <li
                   key={s.n}
@@ -69,7 +74,7 @@ export function Process() {
                     i === 0 ? "pt-0" : "border-t border-ink/10"
                   } ${i === steps.length - 1 ? "pb-0" : ""}`}
                 >
-                  <span className="w-[58px] shrink-0 font-display text-[34px] font-black leading-none text-green-deep sm:text-[40px]">
+                  <span className="w-[58px] shrink-0 font-display text-[34px] font-black leading-none text-green sm:text-[44px]">
                     {s.n}
                   </span>
                   <div className="pt-1">

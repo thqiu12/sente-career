@@ -1,75 +1,72 @@
 import { Button } from "./button";
-import { CheckerWave, StarPoints, Stone } from "./brand";
+import { CheckerWave } from "./brand";
 
+/* Deck-cover hero: white page, heavy black title, the checker wave
+   anchored to the top-right edge. Text paints on first load (LCP-safe);
+   the entrance is CSS transform only. */
 export function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden bg-ink text-paper">
-      <div className="board-grid-dark absolute inset-0" aria-hidden />
-      <StarPoints className="absolute inset-0" />
-      {/* soft green glow anchored to the wave, not a generic AI blob */}
+    <section id="top" className="relative overflow-hidden bg-canvas pt-16">
+      {/* wave anchored to the top-right edge, like the deck cover */}
       <div
-        className="pointer-events-none absolute -right-24 top-[58%] h-[320px] w-[320px] -translate-y-1/2 rounded-full opacity-[0.10] blur-[110px] sm:top-1/2 sm:h-[560px] sm:w-[560px] sm:opacity-[0.16]"
-        style={{ background: "var(--color-green)" }}
         aria-hidden
-      />
+        className="pointer-events-none absolute right-0 top-16 hidden w-[38%] max-w-[540px] lg:block"
+      >
+        <CheckerWave className="rise ml-auto h-auto w-full" lanes={3} />
+      </div>
 
-      <div className="relative mx-auto grid max-w-[1240px] items-center gap-12 px-5 pb-20 pt-28 sm:px-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-8 lg:pb-24 lg:pt-28">
-        {/* text column — rendered visible on first paint (LCP-safe),
-            entrance is CSS-only so it never depends on JS hydration */}
-        <div className="max-w-xl">
-          <div
-            className="rise mb-7 flex items-center gap-3 text-[12.5px] font-semibold tracking-[0.16em] text-muted-d"
+      <div className="relative mx-auto flex min-h-[calc(100dvh-4rem)] max-w-[1240px] flex-col px-5 pb-10 pt-14 sm:px-8 lg:pb-12 lg:pt-24">
+        <div className="max-w-[660px]">
+          <p
+            className="rise text-[14px] font-bold tracking-[0.12em] text-ink/55"
             style={{ animationDelay: "0ms" }}
           >
-            <span className="h-px w-8 bg-green" />
-            <span className="font-display uppercase">Japan Career</span>
-            <span className="text-muted-d">日本就职 · 生涯规划</span>
-          </div>
+            面向在日 · 赴日中国学生的日本就职生涯规划
+          </p>
 
           <h1
-            className="rise text-[clamp(2.6rem,7vw,4.6rem)] font-black leading-[1.04] tracking-[0.01em]"
+            className="rise mt-7 text-[clamp(3.1rem,8.2vw,6.2rem)] font-black leading-[1.08] tracking-[0.01em]"
             style={{ animationDelay: "60ms" }}
           >
             先手就职,
             <br />
-            <span className="text-green-bright">赢在起点</span>
+            <span className="mark-green">赢在起点</span>
           </h1>
 
           <p
-            className="rise mt-7 max-w-md text-[17px] leading-relaxed text-[#cfccc0]"
+            className="rise mt-8 max-w-[520px] text-[17.5px] leading-[1.8] text-ink/70"
             style={{ animationDelay: "140ms" }}
           >
             别人毕业前才开始冲刺,你提前一到两年落子。
-            把“看不懂规则、被流程推着走”的被动焦虑,换成确定的掌控感。
+            把“看不懂规则、被流程推着走”的焦虑,换成确定的掌控感。
           </p>
 
           <div
-            className="rise mt-9 flex flex-wrap items-center gap-3"
+            className="rise mt-10 flex flex-wrap items-center gap-3"
             style={{ animationDelay: "210ms" }}
           >
-            <Button href="#contact" variant="accent">
+            <Button href="#contact" variant="primary" className="px-7">
               加微信咨询
             </Button>
-            <Button href="#programs" variant="ghost-dark">
+            <Button href="#programs" variant="ghost-light">
               看课程体系
             </Button>
           </div>
-
-          <p
-            className="rise mt-9 text-[13px] tracking-[0.04em] text-muted-d"
-            style={{ animationDelay: "280ms" }}
-          >
-            知日教育集团出品 · 专精咨询公司 / 事业会社领域
-          </p>
         </div>
 
-        {/* visual column */}
-        <div className="relative mx-auto w-full max-w-[420px] lg:max-w-none">
-          <CheckerWave className="rise relative mx-auto h-[300px] w-auto sm:h-[380px] lg:ml-auto lg:mr-0 lg:h-[460px]" />
-          <Stone
-            variant="green"
-            className="absolute -bottom-2 left-2 h-14 w-14 shadow-[0_18px_40px_rgba(0,0,0,0.5)] lg:left-6"
-          />
+        {/* mobile / tablet wave */}
+        <div aria-hidden className="mt-14 lg:hidden">
+          <CheckerWave className="ml-auto h-auto w-[86%] max-w-[440px]" lanes={3} />
+        </div>
+
+        {/* deck-cover footer row */}
+        <div className="mt-auto flex flex-col gap-2 border-t border-ink/10 pt-6 text-[13.5px] sm:flex-row sm:items-center sm:justify-between lg:mt-24">
+          <span className="font-bold text-ink/55">
+            知日教育集团出品 · 专精咨询公司 / 事业会社领域
+          </span>
+          <span className="font-display text-[15px] font-extrabold tracking-[0.04em] text-green-deep">
+            先手就职 赢在起点
+          </span>
         </div>
       </div>
     </section>

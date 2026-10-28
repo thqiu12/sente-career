@@ -1,4 +1,5 @@
 import { Reveal } from "./reveal";
+import { SectionHead } from "./section-head";
 
 /*
   实绩 / 社会证明区块。
@@ -46,41 +47,44 @@ export function Proof() {
   return (
     <section id="proof" className="bg-canvas">
       <div className="mx-auto max-w-[1240px] px-5 py-24 sm:px-8 lg:py-32">
-        <Reveal>
-          <h2 className="max-w-3xl text-[clamp(1.9rem,4.2vw,3rem)] font-black leading-[1.12]">
-            权威不靠说,靠落子的结果。
-          </h2>
-          <p className="mt-5 max-w-xl text-[16.5px] leading-relaxed text-ink/70">
-            我们用真实案例和数据建立信任,而不是口号。
-          </p>
-        </Reveal>
+        <SectionHead
+          n="04"
+          label="学员实绩"
+          title={
+            <>
+              权威不靠说,
+              <span className="mark-green">靠落子的结果</span>。
+            </>
+          }
+          sub="我们用真实案例和数据建立信任,而不是口号。"
+        />
 
         {/* stats */}
-        <Reveal delay={0.05}>
-          <div className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-ink/12 bg-ink/10 sm:grid-cols-3">
-            {stats.map((s) => (
-              <div key={s.label} className="bg-canvas px-7 py-9">
-                <p className="font-display text-[clamp(2.6rem,6vw,4rem)] font-black leading-none tracking-display text-ink">
+        <div className="mt-14 grid gap-4 sm:grid-cols-3">
+          {stats.map((s, i) => (
+            <Reveal key={s.label} delay={i * 0.05}>
+              <div className="rounded-[var(--radius-panel)] bg-paper px-8 py-9">
+                <p className="font-display text-[clamp(3rem,6vw,4.4rem)] font-black leading-none tracking-display text-ink">
                   {s.num}
-                  <span className="text-green-deep">{s.suffix}</span>
+                  <span className="text-green">{s.suffix}</span>
                 </p>
-                <p className="mt-3 text-[14.5px] text-ink/65">{s.label}</p>
+                <p className="mt-4 text-[15px] font-bold text-ink/60">{s.label}</p>
               </div>
-            ))}
-          </div>
-        </Reveal>
+            </Reveal>
+          ))}
+        </div>
 
         {/* tracks */}
         <Reveal delay={0.08}>
-          <div className="mt-6 rounded-[var(--radius-card)] bg-ink p-7 sm:p-9">
-            <p className="mb-5 font-display text-[12.5px] font-extrabold tracking-[0.18em] text-green-bright">
-              TARGET TRACKS · 学员主攻赛道
+          <div className="mt-4 rounded-[var(--radius-panel)] bg-green px-8 py-8 sm:px-10">
+            <p className="mb-5 text-[14px] font-black tracking-[0.08em] text-ink/70">
+              学员主攻赛道
             </p>
             <ul className="flex flex-wrap gap-2.5">
               {tracks.map((t) => (
                 <li
                   key={t}
-                  className="rounded-full border border-white/15 px-4 py-2 text-[14px] text-[#e3e0d6]"
+                  className="rounded-full bg-canvas px-4 py-2 text-[14.5px] font-bold text-ink"
                 >
                   {t}
                 </li>
@@ -90,17 +94,15 @@ export function Proof() {
         </Reveal>
 
         {/* case cards */}
-        <div className="mt-6 grid gap-4 sm:grid-cols-3">
+        <div className="mt-4 grid gap-4 sm:grid-cols-3">
           {cases.map((c, i) => (
             <Reveal key={c.who} delay={0.05 * i}>
-              <article className="flex h-full flex-col rounded-[var(--radius-card)] border border-ink/12 bg-paper p-7 transition-colors duration-200 hover:border-ink/25">
-                <p className="text-[15px] font-black text-ink">{c.who}</p>
-                <p className="mt-3 text-[13.5px] text-ink/55">{c.start}</p>
-                <div className="mt-5 flex items-center gap-2 border-t border-ink/10 pt-5">
-                  <span className="h-2 w-2 rounded-full bg-green" />
-                  <span className="text-[15px] font-bold text-green-deep">
-                    {c.result}
-                  </span>
+              <article className="flex h-full flex-col rounded-[var(--radius-panel)] border border-ink/10 bg-canvas p-8">
+                <p className="text-[16px] font-black text-ink">{c.who}</p>
+                <p className="mt-2 text-[14px] text-ink/55">{c.start}</p>
+                <div className="mt-6 flex items-center gap-2.5 border-t border-ink/10 pt-5">
+                  <span className="h-3 w-3 rounded-full bg-green" />
+                  <span className="text-[16px] font-black text-ink">{c.result}</span>
                 </div>
               </article>
             </Reveal>
@@ -108,7 +110,7 @@ export function Proof() {
         </div>
 
         <Reveal delay={0.05}>
-          <p className="mt-6 text-[13px] text-ink/40">
+          <p className="mt-6 text-[13px] text-ink/45">
             以上为示例,实际实绩数据以咨询时提供为准。
           </p>
         </Reveal>

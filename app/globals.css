@@ -1,29 +1,29 @@
 @import "tailwindcss";
 
 /*
-  SENTE CAREER 先手就職 — brand tokens (locked from VI)
-  Identity is fixed black / paper-white / 先手绿. No auto dark-mode invert:
-  ink blocks are a deliberate brand device, not a separate theme.
+  SENTE CAREER 先手就職 — tokens follow the business deck (PPT):
+  white-dominant pages, big vivid-green panels, heavy black type,
+  the descending checker wave, large rounded white cards.
 */
 @theme {
-  --color-ink: #0e0f12;        /* 墨黑 */
-  --color-ink-soft: #16181d;   /* 墨黑(柔) */
-  --color-ink-line: #23252c;   /* 暗部描线 */
-  --color-paper: #f5f3ec;      /* 碁盘米白 */
-  --color-paper-2: #ece9df;    /* 米白(深) */
-  --color-canvas: #ffffff;     /* 纯白 */
-  --color-green: #18d873;      /* 先手绿(主) */
-  --color-green-bright: #2bef88;/* 先手绿(亮·暗底强调) */
-  --color-green-deep: #0a7d45; /* 深绿(暗底上的文字可读) */
-  --color-muted: #6c6a61;      /* 米底正文次级 */
-  --color-muted-d: #8d8a80;    /* 暗底次级 */
+  --color-ink: #111214;        /* 黑(文字) */
+  --color-ink-soft: #2a2c30;   /* 黑(柔·按钮悬停) */
+  --color-canvas: #ffffff;     /* 白(主底) */
+  --color-paper: #f4f6f3;      /* 浅灰绿(分区底) */
+  --color-paper-2: #e9ede8;    /* 浅灰绿(深) */
+  --color-green: #13dc79;      /* 先手绿(PPT 主绿,面板/图形) */
+  --color-green-bright: #13dc79;
+  --color-green-soft: #e4f9ee; /* 淡绿(PPT 淡棋格/卡片底) */
+  --color-green-deep: #07803f; /* 深绿(白底上的绿字,AA) */
+  --color-muted: #5f6460;      /* 次级文字 */
+  --color-muted-d: #5f6460;
 
   --font-archivo: var(--font-archivo), "Archivo", system-ui, sans-serif;
   --font-cjk: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC",
     "Microsoft YaHei", "Source Han Sans SC", sans-serif;
 
-  --radius-card: 14px;
-  --radius-panel: 28px;
+  --radius-card: 20px;
+  --radius-panel: 32px;
 }
 
 * {
@@ -36,7 +36,7 @@ html {
 }
 
 body {
-  background: var(--color-paper);
+  background: var(--color-canvas);
   color: var(--color-ink);
   font-family: var(--font-cjk);
   -webkit-font-smoothing: antialiased;
@@ -48,11 +48,11 @@ body {
   color: var(--color-ink);
 }
 
-/* keyboard focus: visible green ring on every interactive element */
+/* keyboard focus: visible ring on every interactive element */
 :focus-visible {
-  outline: 2px solid var(--color-green);
-  outline-offset: 2px;
-  border-radius: 3px;
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 /* anchor targets clear the fixed nav */
@@ -60,26 +60,19 @@ body {
   scroll-margin-top: 84px;
 }
 
-/* Latin display / wordmark / labels */
+/* Latin display / wordmark / numerals */
 .font-display {
   font-family: var(--font-archivo);
 }
 
-/* 碁盘网格底纹 — light & dark variants */
-.board-grid {
-  background-image: linear-gradient(rgba(14, 15, 18, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(14, 15, 18, 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-.board-grid-dark {
-  background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-/* tighten Latin display tracking */
 .tracking-display {
   letter-spacing: -0.03em;
+}
+
+/* green marker highlight behind heavy black type (deck-style) */
+.mark-green {
+  background: linear-gradient(transparent 52%, var(--color-green) 52%, var(--color-green) 92%, transparent 92%);
+  padding: 0 0.06em;
 }
 
 /* hero entrance — transform only, opacity stays 1 so it never delays LCP

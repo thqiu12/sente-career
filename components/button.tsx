@@ -1,20 +1,18 @@
 import type { ReactNode } from "react";
 
-type Variant = "primary" | "accent" | "ghost-dark" | "ghost-light";
+type Variant = "primary" | "accent" | "ghost-light" | "ghost-dark";
 
 const styles: Record<Variant, string> = {
-  // ink fill, paper text
-  primary:
-    "bg-ink text-paper hover:bg-ink-soft border border-transparent",
-  // 先手绿 fill, ink text (ink-on-green passes AA)
-  accent:
-    "bg-green text-ink hover:brightness-[1.06] border border-transparent",
-  // outline on dark sections
-  "ghost-dark":
-    "bg-transparent text-paper border border-white/25 hover:border-green hover:text-green-bright",
-  // outline on light sections
+  // black fill, white text
+  primary: "bg-ink text-canvas hover:bg-ink-soft border border-transparent",
+  // 先手绿 fill, black text (black-on-green passes AA)
+  accent: "bg-green text-ink hover:brightness-[1.05] border border-transparent",
+  // outline on white / green surfaces
   "ghost-light":
-    "bg-transparent text-ink border border-ink/20 hover:border-ink hover:bg-ink hover:text-paper",
+    "bg-transparent text-ink border border-ink/25 hover:border-ink hover:bg-ink hover:text-canvas",
+  // kept for API compatibility; same as ghost-light in the light theme
+  "ghost-dark":
+    "bg-transparent text-ink border border-ink/25 hover:border-ink hover:bg-ink hover:text-canvas",
 };
 
 export function Button({
@@ -31,7 +29,7 @@ export function Button({
   return (
     <a
       href={href}
-      className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3 text-[15px] font-bold tracking-[0.01em] transition-[transform,background-color,filter,border-color] duration-200 active:translate-y-px ${styles[variant]} ${className ?? ""}`}
+      className={`inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3 text-[15px] font-bold tracking-[0.01em] transition-[transform,background-color,filter,border-color,color] duration-200 active:translate-y-px ${styles[variant]} ${className ?? ""}`}
     >
       {children}
     </a>

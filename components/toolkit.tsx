@@ -1,4 +1,6 @@
 import { Reveal } from "./reveal";
+import { SectionHead } from "./section-head";
+import { CheckerWave } from "./brand";
 
 const items = [
   {
@@ -37,24 +39,29 @@ export function Toolkit() {
   return (
     <section id="toolkit" className="bg-canvas">
       <div className="mx-auto max-w-[1240px] px-5 py-24 sm:px-8 lg:py-32">
-        <Reveal>
-          <h2 className="max-w-3xl text-[clamp(1.9rem,4.2vw,3rem)] font-black leading-[1.12]">
-            我们交付的是工具链,不是空话。
-          </h2>
-          <p className="mt-5 max-w-xl text-[16.5px] leading-relaxed text-ink/70">
-            从模板、题库、案例,到行业图谱与笔试资料,
-            每一步落子背后都有可复用的训练工具。
-          </p>
-        </Reveal>
+        <SectionHead
+          n="06"
+          label="训练工具链"
+          title={
+            <>
+              我们交付的是<span className="mark-green">工具链</span>,
+              <br className="hidden sm:block" />
+              不是空话。
+            </>
+          }
+          sub="从模板、题库、案例,到行业图谱与笔试资料,每一步落子背后都有可复用的训练工具。"
+        />
 
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {/* feature statement cell */}
           <Reveal className="sm:col-span-2 lg:col-span-2">
-            <div className="flex h-full flex-col justify-between rounded-[var(--radius-card)] bg-ink p-8 text-paper">
-              <p className="font-display text-[13px] font-extrabold tracking-[0.2em] text-green-bright">
-                TRAINING TOOLCHAIN
-              </p>
-              <p className="mt-8 text-[clamp(1.4rem,2.6vw,2rem)] font-black leading-[1.3]">
+            <div className="relative flex h-full min-h-[240px] flex-col justify-end overflow-hidden rounded-[var(--radius-panel)] bg-green p-8 text-ink sm:p-10">
+              <CheckerWave
+                className="pointer-events-none absolute -right-8 -top-16 h-[300px] w-auto opacity-30"
+                color="var(--color-canvas)"
+                lanes={3}
+              />
+              <p className="relative max-w-[560px] text-[clamp(1.5rem,2.6vw,2.1rem)] font-black leading-[1.35]">
                 每一份资料,都对应一个真实的选考动作。
                 不是发给你自学,而是带着你练。
               </p>
@@ -63,9 +70,9 @@ export function Toolkit() {
 
           {/* green stat cell */}
           <Reveal delay={0.06} className="sm:col-span-2 lg:col-span-1">
-            <div className="flex h-full flex-col justify-center rounded-[var(--radius-card)] bg-green p-8 text-ink">
-              <p className="font-display text-[clamp(3rem,7vw,4.2rem)] font-black leading-none tracking-display">
-                14+
+            <div className="flex h-full flex-col justify-center rounded-[var(--radius-panel)] bg-green-soft p-8 text-ink sm:p-10">
+              <p className="font-display text-[clamp(3.4rem,7vw,4.8rem)] font-black leading-none tracking-display">
+                14<span className="text-green">+</span>
               </p>
               <p className="mt-3 text-[15.5px] font-bold leading-snug">
                 套可复用的模板、题库与行业图谱,
@@ -77,7 +84,7 @@ export function Toolkit() {
           {/* item cells */}
           {items.map((it, i) => (
             <Reveal key={it.title} delay={0.04 * i}>
-              <article className="flex h-full flex-col rounded-[var(--radius-card)] border border-ink/12 bg-paper p-7 transition-colors duration-200 hover:border-ink/25">
+              <article className="flex h-full flex-col rounded-[var(--radius-card)] border border-ink/10 bg-canvas p-7 transition-colors duration-200 hover:border-green">
                 <p className="font-display text-[12px] font-bold tracking-[0.12em] text-green-deep">
                   {it.sub}
                 </p>

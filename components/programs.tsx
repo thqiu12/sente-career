@@ -1,6 +1,7 @@
 import { Reveal } from "./reveal";
 import { Button } from "./button";
 import { BoardProgress } from "./brand";
+import { SectionHead } from "./section-head";
 import { CaretDown } from "@phosphor-icons/react/dist/ssr";
 
 type Tier = {
@@ -74,14 +75,14 @@ const table = {
   ],
 };
 
-function Stones({ filled }: { filled: number }) {
+function Stones({ filled, onGreen }: { filled: number; onGreen?: boolean }) {
   return (
     <span className="flex gap-1.5" aria-hidden>
       {[0, 1, 2].map((i) => (
         <span
           key={i}
           className={`h-3 w-3 rounded-full ${
-            i < filled ? "bg-green" : "border border-ink/25"
+            i < filled ? (onGreen ? "bg-ink" : "bg-green") : "border-2 border-ink/20"
           }`}
         />
       ))}
@@ -93,22 +94,21 @@ export function Programs() {
   return (
     <section id="programs" className="bg-paper">
       <div className="mx-auto max-w-[1240px] px-5 py-24 sm:px-8 lg:py-32">
-        <div className="grid gap-10 lg:grid-cols-[1.45fr_1fr] lg:items-center">
-          <Reveal>
-            <div className="mb-6 flex items-center gap-3 text-[12.5px] font-semibold tracking-[0.16em] text-green-deep">
-              <span className="h-px w-8 bg-green" />
-              <span className="font-display uppercase">The Board</span>
-            </div>
-            <h2 className="max-w-2xl text-[clamp(1.9rem,4.2vw,3rem)] font-black leading-[1.12]">
-              把整局棋,拆成三步落子。
-            </h2>
-            <p className="mt-5 max-w-xl text-[16.5px] leading-relaxed text-ink/70">
-              从看清方向到高手对弈,三档服务对应就职布局的三个阶段。
-              具体价格与方案,按你的年级与目标在咨询时定。
-            </p>
-          </Reveal>
+        <div className="grid gap-10 lg:grid-cols-[1.45fr_1fr] lg:items-end">
+          <SectionHead
+            n="05"
+            label="课程体系"
+            title={
+              <>
+                把整局棋,
+                <br />
+                <span className="mark-green">拆成三步落子</span>。
+              </>
+            }
+            sub="从看清方向到高手对弈,三档服务对应就职布局的三个阶段。具体价格与方案,按你的年级与目标在咨询时定。"
+          />
           <Reveal delay={0.1} className="hidden lg:block">
-            <BoardProgress className="ml-auto w-full max-w-[280px]" />
+            <BoardProgress className="ml-auto w-full max-w-[260px]" />
           </Reveal>
         </div>
 
@@ -116,27 +116,25 @@ export function Programs() {
           {tiers.map((t, i) => (
             <Reveal key={t.lv} delay={i * 0.08}>
               <article
-                className={`flex h-full flex-col rounded-[var(--radius-card)] p-8 ${
-                  t.featured
-                    ? "bg-ink text-paper"
-                    : "border border-ink/12 bg-canvas text-ink transition-colors duration-200 hover:border-ink/25"
+                className={`flex h-full flex-col rounded-[var(--radius-panel)] p-8 sm:p-9 ${
+                  t.featured ? "bg-green text-ink" : "bg-canvas text-ink"
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <span
                     className={`font-display text-[13px] font-extrabold tracking-[0.22em] ${
-                      t.featured ? "text-green-bright" : "text-green-deep"
+                      t.featured ? "text-ink" : "text-green-deep"
                     }`}
                   >
                     {t.lv}
                   </span>
-                  <Stones filled={t.stones} />
+                  <Stones filled={t.stones} onGreen={t.featured} />
                 </div>
 
-                <h3 className="mt-6 text-[26px] font-black">{t.phase}</h3>
+                <h3 className="mt-6 text-[30px] font-black">{t.phase}</h3>
                 <p
                   className={`mt-1 text-[13.5px] tracking-[0.02em] ${
-                    t.featured ? "text-muted-d" : "text-ink/55"
+                    t.featured ? "text-ink/65" : "text-ink/55"
                   }`}
                 >
                   {t.en}
@@ -144,7 +142,7 @@ export function Programs() {
 
                 <p
                   className={`mt-5 flex-1 text-[15px] leading-relaxed ${
-                    t.featured ? "text-[#d6d3c8]" : "text-ink/75"
+                    t.featured ? "text-ink/85" : "text-ink/75"
                   }`}
                 >
                   {t.desc}
@@ -152,19 +150,19 @@ export function Programs() {
 
                 <div
                   className={`mt-7 border-t pt-5 ${
-                    t.featured ? "border-white/15" : "border-ink/10"
+                    t.featured ? "border-ink/15" : "border-ink/10"
                   }`}
                 >
                   <p
                     className={`text-[12.5px] ${
-                      t.featured ? "text-muted-d" : "text-ink/55"
+                      t.featured ? "text-ink/65" : "text-ink/55"
                     }`}
                   >
                     {t.validity}
                   </p>
                   <p
                     className={`mt-1 text-[22px] font-black ${
-                      t.featured ? "text-green-bright" : "text-ink"
+                      t.featured ? "text-ink" : "text-ink"
                     }`}
                   >
                     {t.price}
@@ -173,7 +171,7 @@ export function Programs() {
 
                 <Button
                   href="#contact"
-                  variant={t.featured ? "accent" : "ghost-light"}
+                  variant={t.featured ? "primary" : "ghost-light"}
                   className="mt-6 w-full"
                 >
                   咨询这一档
@@ -185,15 +183,15 @@ export function Programs() {
 
         {/* value-adds: 入塾即享 */}
         <Reveal delay={0.05}>
-          <div className="mt-6 flex flex-col gap-4 rounded-[var(--radius-card)] border border-ink/12 bg-canvas px-7 py-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-[14.5px] font-bold text-ink">
+          <div className="mt-6 flex flex-col gap-4 rounded-[var(--radius-card)] bg-canvas px-7 py-6 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-[14.5px] font-black text-ink">
               知日独家增值服务 · 入塾即享
             </p>
             <ul className="flex flex-wrap gap-2">
               {valueAdds.map((v) => (
                 <li
                   key={v}
-                  className="rounded-full border border-ink/15 px-3.5 py-1.5 text-[13.5px] text-ink/75"
+                  className="rounded-full bg-green-soft px-3.5 py-1.5 text-[13.5px] font-bold text-ink"
                 >
                   {v}
                 </li>
@@ -204,7 +202,7 @@ export function Programs() {
 
         {/* opt-in full comparison table */}
         <Reveal delay={0.05}>
-          <details className="group mt-6 rounded-[var(--radius-card)] border border-ink/12 bg-canvas">
+          <details className="group mt-4 rounded-[var(--radius-card)] bg-canvas">
             <summary className="flex cursor-pointer list-none items-center justify-between px-7 py-5 text-[15px] font-bold text-ink">
               查看完整服务对照表
               <CaretDown

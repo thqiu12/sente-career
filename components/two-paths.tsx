@@ -1,5 +1,6 @@
 import { Reveal } from "./reveal";
 import { Button } from "./button";
+import { SectionHead } from "./section-head";
 import {
   Compass,
   MapTrifold,
@@ -45,76 +46,76 @@ const paths = [
 
 export function TwoPaths() {
   return (
-    <section id="paths" className="bg-canvas">
+    <section id="paths" className="bg-paper">
       <div className="mx-auto max-w-[1240px] px-5 py-24 sm:px-8 lg:py-32">
-        <Reveal>
-          <h2 className="max-w-2xl text-[clamp(1.9rem,4.2vw,3rem)] font-black leading-[1.12]">
-            两类人,同一步先手。
-          </h2>
-          <p className="mt-5 max-w-xl text-[16.5px] leading-relaxed text-ink/70">
-            无论你已经在日本,还是刚动了赴日的念头,
-            真正的差距从“什么时候开始布局”就拉开了。
-          </p>
-        </Reveal>
+        <SectionHead
+          n="02"
+          label="适合谁"
+          title={
+            <>
+              两类人,<span className="mark-green">同一步先手</span>。
+            </>
+          }
+          sub="无论你已经在日本,还是刚动了赴日的念头,真正的差距从“什么时候开始布局”就拉开了。"
+        />
 
         <div className="mt-14 grid gap-6 lg:grid-cols-2">
           {paths.map((p, i) => (
             <Reveal key={p.tag} delay={i * 0.08}>
-              <article className="flex h-full flex-col rounded-[var(--radius-card)] border border-ink/12 bg-paper p-7 transition-colors duration-200 hover:border-ink/25 sm:p-9">
-                <div className="flex items-center gap-4">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-ink text-paper">
-                    <p.Icon size={24} weight="bold" />
+              <article className="flex h-full flex-col rounded-[var(--radius-panel)] bg-canvas p-7 shadow-[0_1px_0_rgba(17,18,20,0.04)] sm:p-10">
+                <div className="flex items-center justify-between">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-green text-ink">
+                    <p.Icon size={26} weight="bold" />
                   </span>
-                  <span className="font-display text-[13px] font-extrabold tracking-[0.2em] text-green-deep">
-                    路径 {p.tag}
+                  <span
+                    aria-hidden
+                    className="font-display text-[56px] font-black leading-none tracking-display text-green-soft"
+                  >
+                    {p.tag}
                   </span>
                 </div>
 
-                <h3 className="mt-6 text-[22px] font-black leading-snug">
+                <h3 className="mt-7 text-[26px] font-black leading-snug">
                   {p.title}
                 </h3>
-                <p className="mt-2 text-[14.5px] text-ink/65">{p.who}</p>
+                <p className="mt-2 text-[15px] text-ink/60">{p.who}</p>
 
-                <div className="mt-7 border-t border-ink/10 pt-6">
-                  <p className="mb-3 text-[13px] font-bold tracking-[0.04em] text-ink/55">
+                <div className="mt-8">
+                  <p className="mb-3 text-[13px] font-black tracking-[0.08em] text-ink/45">
                     你的处境
                   </p>
-                  <ul className="space-y-2.5">
+                  <ul className="space-y-3">
                     {p.pain.map((t) => (
                       <li
                         key={t}
-                        className="flex gap-2.5 text-[15px] leading-snug text-ink/75"
+                        className="flex gap-3 text-[15.5px] leading-snug text-ink/75"
                       >
-                        <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink/30" />
+                        <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-ink/25" />
                         {t}
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="mt-6 rounded-[var(--radius-card)] bg-ink p-6 text-paper">
-                  <p className="mb-3 flex items-center gap-2 text-[13px] font-bold tracking-[0.04em] text-green-bright">
+                <div className="mt-7 flex-1 rounded-[var(--radius-card)] bg-green-soft p-6">
+                  <p className="mb-3 flex items-center gap-2 text-[13px] font-black tracking-[0.08em] text-green-deep">
                     先手怎么帮你
                     <ArrowUpRight size={15} weight="bold" />
                   </p>
-                  <ul className="space-y-2.5">
+                  <ul className="space-y-3">
                     {p.help.map((t) => (
                       <li
                         key={t}
-                        className="flex gap-2.5 text-[15px] leading-snug text-[#d6d3c8]"
+                        className="flex gap-3 text-[15.5px] font-bold leading-snug text-ink"
                       >
-                        <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-green" />
+                        <span className="mt-[7px] h-2.5 w-2.5 shrink-0 rounded-full bg-green" />
                         {t}
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <Button
-                  href="#contact"
-                  variant="ghost-light"
-                  className="mt-6 w-full"
-                >
+                <Button href="#contact" variant="primary" className="mt-7 w-full">
                   {p.cta}
                 </Button>
               </article>
@@ -123,14 +124,14 @@ export function TwoPaths() {
         </div>
 
         <Reveal delay={0.1}>
-          <div className="mt-6 flex flex-col items-start justify-between gap-3 rounded-[var(--radius-card)] border border-ink/12 bg-paper px-7 py-6 sm:flex-row sm:items-center">
+          <div className="mt-6 flex flex-col items-start justify-between gap-3 rounded-[var(--radius-card)] bg-canvas px-7 py-6 sm:flex-row sm:items-center">
             <p className="text-[15.5px] text-ink/75">
-              <span className="font-bold text-ink">已经毕业、想转职跳槽?</span>{" "}
+              <span className="font-black text-ink">已经毕业、想转职跳槽?</span>{" "}
               先手同样为职场再落子的你保留位置。
             </p>
             <a
               href="#contact"
-              className="inline-flex shrink-0 items-center gap-1.5 text-[14.5px] font-bold text-green-deep hover:underline"
+              className="inline-flex shrink-0 items-center gap-1.5 text-[14.5px] font-black text-green-deep hover:underline"
             >
               聊聊我的情况
               <ArrowUpRight size={15} weight="bold" />

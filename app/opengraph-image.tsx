@@ -17,8 +17,8 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#0e0f12",
-          color: "#f5f3ec",
+          background: "#ffffff",
+          color: "#111214",
           padding: 80,
           fontFamily: "sans-serif",
         }}
@@ -41,7 +41,7 @@ export default function OpengraphImage() {
                 width: 300,
                 height: 40,
                 marginLeft: i * 34,
-                background: "#18d873",
+                background: "#13dc79",
                 borderRadius: 6,
                 opacity: 0.92,
               }}
@@ -55,7 +55,7 @@ export default function OpengraphImage() {
             fontSize: 26,
             fontWeight: 700,
             letterSpacing: 6,
-            color: "#2bef88",
+            color: "#07803f",
           }}
         >
           CAREER IS LIMITLESS
@@ -71,14 +71,14 @@ export default function OpengraphImage() {
               fontWeight: 900,
               letterSpacing: -5,
               lineHeight: 1,
-              color: "#18d873",
+              color: "#13dc79",
             }}
           >
             CAREER
           </div>
         </div>
 
-        <div style={{ display: "flex", fontSize: 30, color: "#cfccc0" }}>
+        <div style={{ display: "flex", fontSize: 30, color: "#5f6460" }}>
           Japan Career Strategy · by Chinichi Group
         </div>
       </div>

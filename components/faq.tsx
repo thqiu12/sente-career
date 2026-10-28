@@ -35,18 +35,19 @@ const faqs = [
 export function Faq() {
   return (
     <section id="faq" className="relative bg-paper">
-      <div className="board-grid absolute inset-0 opacity-50" aria-hidden />
       <div className="relative mx-auto max-w-[860px] px-5 py-24 sm:px-8 lg:py-32">
         <Reveal>
-          <h2 className="text-[clamp(1.9rem,4.2vw,3rem)] font-black leading-[1.12]">
-            落子之前,先把疑问问清楚。
+          <h2 className="text-[clamp(2rem,4.4vw,3.3rem)] font-black leading-[1.12]">
+            落子之前,
+            <br className="sm:hidden" />
+            <span className="mark-green">先把疑问问清楚</span>。
           </h2>
         </Reveal>
 
-        <div className="mt-12 divide-y divide-ink/10 border-y border-ink/10">
+        <div className="mt-12 space-y-3">
           {faqs.map((f, i) => (
             <Reveal key={f.q} delay={Math.min(i * 0.04, 0.2)}>
-              <details className="group">
+              <details className="group rounded-[var(--radius-card)] bg-canvas px-6 sm:px-8">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-[17px] font-bold text-ink">
                   {f.q}
                   <Plus

@@ -1,4 +1,6 @@
 import { Reveal } from "./reveal";
+import { SectionHead } from "./section-head";
+import { CheckerWave } from "./brand";
 import { Check, X } from "@phosphor-icons/react/dist/ssr";
 
 const usps = [
@@ -28,55 +30,54 @@ const usps = [
   },
 ];
 
+/* 03 — full green deck panel with white rounded cards */
 export function Moat() {
   return (
-    <section id="moat" className="relative bg-ink text-paper">
-      <div className="board-grid-dark absolute inset-0" aria-hidden />
+    <section id="moat" className="relative overflow-hidden bg-green">
+      <CheckerWave
+        className="pointer-events-none absolute -right-16 -top-10 hidden h-[520px] w-auto opacity-[0.22] lg:block"
+        color="var(--color-canvas)"
+        lanes={4}
+      />
       <div className="relative mx-auto max-w-[1240px] px-5 py-24 sm:px-8 lg:py-32">
-        <Reveal>
-          <h2 className="max-w-3xl text-[clamp(1.9rem,4.2vw,3rem)] font-black leading-[1.12]">
-            四件事,
-            <span className="text-green-bright">速成班抄不动</span>。
-          </h2>
-        </Reveal>
+        <SectionHead
+          tone="green"
+          n="03"
+          label="为什么是先手"
+          title={
+            <>
+              四件事,
+              <br className="sm:hidden" />
+              速成班抄不动。
+            </>
+          }
+        />
 
-        <div className="mt-14">
+        <div className="mt-14 grid gap-5 md:grid-cols-2">
           {usps.map((u, i) => (
             <Reveal key={u.n} delay={i * 0.06}>
-              <div className="grid grid-cols-1 gap-6 border-t border-white/12 py-9 md:grid-cols-[120px_1fr] md:gap-10 lg:py-10">
-                <div className="flex items-baseline gap-4 md:flex-col md:gap-2">
-                  <span className="font-display text-[40px] font-black leading-none text-green-bright md:text-[52px]">
+              <article className="flex h-full flex-col rounded-[var(--radius-panel)] bg-canvas p-7 sm:p-9">
+                <div className="flex items-baseline gap-4">
+                  <span className="font-display text-[44px] font-black leading-none tracking-display text-green">
                     {u.n}
                   </span>
-                  <h3 className="text-[22px] font-black md:text-[24px]">
-                    {u.title}
-                  </h3>
+                  <h3 className="text-[24px] font-black">{u.title}</h3>
                 </div>
 
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-[var(--radius-card)] border border-white/10 px-5 py-5">
-                    <p className="mb-2 flex items-center gap-2 text-[12.5px] font-bold tracking-[0.06em] text-muted-d">
-                      <X size={15} weight="bold" />
-                      市面速成班
-                    </p>
-                    <p className="text-[15px] leading-relaxed text-muted-d">
-                      {u.them}
-                    </p>
-                  </div>
-                  <div className="rounded-[var(--radius-card)] border border-green/40 bg-green/[0.08] px-5 py-5">
-                    <p className="mb-2 flex items-center gap-2 text-[12.5px] font-bold tracking-[0.06em] text-green-bright">
-                      <Check size={15} weight="bold" />
-                      先手就职
-                    </p>
-                    <p className="text-[15px] leading-relaxed text-[#e3e0d6]">
-                      {u.us}
-                    </p>
-                  </div>
-                </div>
-              </div>
+                <p className="mt-6 flex items-start gap-2.5 text-[15px] leading-relaxed text-ink/45">
+                  <X size={16} weight="bold" className="mt-1 shrink-0" />
+                  <span>
+                    <span className="mr-1.5 font-bold">市面速成班</span>
+                    {u.them}
+                  </span>
+                </p>
+                <p className="mt-3 flex flex-1 items-start gap-2.5 rounded-[var(--radius-card)] bg-green-soft px-4 py-4 text-[15.5px] font-bold leading-relaxed text-ink">
+                  <Check size={17} weight="bold" className="mt-1 shrink-0 text-green-deep" />
+                  {u.us}
+                </p>
+              </article>
             </Reveal>
           ))}
-          <div className="border-t border-white/12" />
         </div>
       </div>
     </section>

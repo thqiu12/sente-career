@@ -96,13 +96,18 @@ export function CheckerWave({
   style?: CSSProperties;
 }) {
   const c = 70; // cell size (ribbon thickness = gap = step drop)
-  const flat = c * 1.9; // flat run before each step (blockier checker)
-  const s = c * 0.95; // S-curve transition width
+  const flat = c * 1.45; // flat run before each step
+  const s = c * 0.62; // short, steep S-step (as in the deck)
   const P = flat + s; // horizontal period of one step
-  const e = s * 0.45; // cubic ease handle
+  const e = s * 0.62; // long handles => rounded shoulders
   const W = Math.round(7.4 * c); // ~518
-  const H = lanes * 2 * c;
-  const descent = (Math.ceil(W / P) + 1) * c; // how far a ribbon falls across W
+  const phase = flat * 0.5;
+  // number of S-steps a ribbon makes across W => how far it falls
+  let steps = 0;
+  for (let x = phase; x < W; x += P) steps++;
+  const drop = steps * c;
+  // a finite bundle of `lanes` ribbons => descending parallelogram, as in the deck
+  const H = (2 * lanes - 1) * c + drop;
 
   // one descending-staircase ribbon (thickness c) as a closed path
   const ribbon = (startY: number, phase: number) => {
@@ -146,11 +151,9 @@ export function CheckerWave({
   };
 
   const paths: string[] = [];
-  let idx = 0;
-  for (let startY = -descent; startY < H + c; startY += 2 * c, idx++) {
-    const phase = (idx % 2) * (P / 2); // offset alternate ribbons -> interlock
-    paths.push(ribbon(startY, phase));
-  }
+  // parallel ribbons spaced 2 cells apart, all stepping at the same x:
+  // each row alternates green/white => the deck checkerboard
+  for (let k = 0; k < lanes; k++) paths.push(ribbon(k * 2 * c, phase));
 
   return (
     <svg
@@ -232,35 +235,5 @@ export function BoardProgress({ className }: { className?: string }) {
         </g>
       ))}
     </svg>
-  );
-}
-
-/* 碁盘 star points (9 点) overlay for hero */
-export function StarPoints({ className }: { className?: string }) {
-  const pts = [25, 50, 75];
-  return (
-    <div className={`pointer-events-none ${className ?? ""}`} aria-hidden>
-      {pts.map((top) =>
-        pts.map((left) => {
-          const center = top === 50 && left === 50;
-          return (
-            <span
-              key={`${top}-${left}`}
-              className="absolute rounded-full"
-              style={{
-                top: `${top}%`,
-                left: `${left}%`,
-                width: center ? 9 : 6,
-                height: center ? 9 : 6,
-                transform: "translate(-50%,-50%)",
-                background: center
-                  ? "var(--color-green-bright)"
-                  : "rgba(255,255,255,0.18)",
-              }}
-            />
-          );
-        }),
-      )}
-    </div>
   );
 }
