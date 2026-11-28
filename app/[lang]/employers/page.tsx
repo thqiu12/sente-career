@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Button } from "@/components/site/button";
 import { PageHero } from "@/components/site/page-hero";
 import { SectionTitle } from "@/components/site/section-title";
+import { COMPANY } from "@/lib/company";
 import { resolvePage } from "@/lib/i18n/page";
 import { localizedPath } from "@/lib/i18n/paths";
 import { pageMetadata } from "@/lib/seo";
@@ -37,6 +38,41 @@ export default async function EmployersPage({ params }: PageProps<"/[lang]/emplo
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section>
+        <div className="mx-auto flex max-w-[1240px] flex-col gap-8 px-5 pb-20 sm:px-6">
+          <SectionTitle eyebrow={t.servicesEyebrow} title={t.servicesTitle} />
+          <ul className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            {t.services.map((s) => {
+              const haken = s.key === "haken";
+              const no = haken ? COMPANY.hakenNo : COMPANY.licenseNo;
+              return (
+                <li
+                  key={s.key}
+                  className={`flex flex-col gap-4 p-8 ${haken ? "on-dark bg-forest text-white" : "border border-ink"}`}
+                >
+                  <h3 className="font-serif-cjk text-[24px] font-black">{s.title}</h3>
+                  <p className={`text-[15px] leading-[1.9] ${haken ? "text-on-forest" : "text-muted"}`}>{s.body}</p>
+                  <ul className="flex flex-col gap-2 text-[15px]">
+                    {s.points.map((x) => (
+                      <li key={x} className="flex gap-2.5">
+                        <span aria-hidden className="mt-[0.5em] h-2.5 w-2.5 shrink-0 rounded-full bg-green" />
+                        {x}
+                      </li>
+                    ))}
+                  </ul>
+                  {no ? (
+                    <p className={`mt-auto pt-2 text-[13px] ${haken ? "text-on-forest" : "text-muted"}`}>
+                      {t.servicesLicense} <span className="whitespace-nowrap">{no}</span>
+                    </p>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
+          <p className="text-[14px] leading-[1.8] text-muted">{t.servicesNote}</p>
         </div>
       </section>
 

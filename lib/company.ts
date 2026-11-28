@@ -13,7 +13,7 @@ export type Company = {
   /** 許可年月日 / 有効期間満了日（YYYY-MM-DD） */
   licenseFrom: string | null;
   licenseUntil: string | null;
-  /** 労働者派遣事業 許可番号与有効期間（取自労働者派遣事業許可証）。只作许可标示，站上不宣传派遣业务。 */
+  /** 労働者派遣事業 許可番号与有効期間（取自労働者派遣事業許可証）。企业页有派遣服务介绍。 */
   hakenNo: string | null;
   hakenFrom: string | null;
   hakenUntil: string | null;
@@ -33,7 +33,7 @@ export type Company = {
   legalReviewed: boolean;
   /**
    * 付费课程与职业介绍已确认分开。L1–L3 由 CCC 收费（2026-11-30 用户确认），与許可持有人是同一家公司。职业安定法第32条の3：有料職業紹介事業者原则上不得
-   * 以任何名义就职业介绍向求职者收费；课程权益里目前写着「内部推荐岗位」「长期实习匹配」。
+   * 以任何名义就职业介绍向求职者收费；「内部推荐岗位」已从课程权益删除，「长期实习匹配」待社労士 / 労働局确认。
    */
   courseFeeSeparated: boolean;
 };
