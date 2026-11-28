@@ -1,5 +1,11 @@
-// Central site constants. Replace SITE_URL with the production domain.
-export const SITE_URL = "https://sente-career.com"; // TODO 替换为正式域名
-export const SITE_NAME = "先手就职 SENTE CAREER";
-export const SITE_DESC =
-  "面向在日中国留学生与计划赴日就职学生的日本就职生涯规划品牌。从私塾/语校阶段提前布局,覆盖商务日语、长期实习、咨询与事业会社专项训练。知日教育集团出品。";
+/*
+  站点根地址，用于 canonical / hreflang / sitemap / OG。
+  正式域名定下来后在 Vercel 设 NEXT_PUBLIC_SITE_URL；没设时用 Vercel 的生产地址。
+  （之前写死的 sente-career.com 不确定归属，canonical 指向它会把权重送给别人。）
+*/
+const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (vercelProd ? `https://${vercelProd}` : "https://sente-career.vercel.app")
+).replace(/\/$/, "");
