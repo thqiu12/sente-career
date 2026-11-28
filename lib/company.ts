@@ -13,9 +13,13 @@ export type Company = {
   /** 許可年月日 / 有効期間満了日（YYYY-MM-DD） */
   licenseFrom: string | null;
   licenseUntil: string | null;
+  /** 労働者派遣事業 許可番号与有効期間（取自労働者派遣事業許可証）。只作许可标示，站上不宣传派遣业务。 */
+  hakenNo: string | null;
+  hakenFrom: string | null;
+  hakenUntil: string | null;
   /** 取扱職種の範囲等 */
   licenseScope: L10n | null;
-  /** 職業紹介を行う事業所（許可証の「事業所の所在地」，与公司所在地不同） */
+  /** 两张許可証共同的「事業所の所在地」，与公司所在地不同 */
   office: L10n | null;
   address: L10n | null;
   representative: L10n | null;
@@ -45,6 +49,9 @@ export const COMPANY: Company = {
   licenseNo: "13-ユ-320024",
   licenseFrom: "2026-10-01",
   licenseUntil: "2029-09-30",
+  hakenNo: "派13-318864",
+  hakenFrom: "2026-10-01",
+  hakenUntil: "2029-09-30",
   licenseScope: { zh: "全职种 · 日本国内", ja: "全職種・国内" },
   address: {
     zh: "東京都新宿区高田馬場一丁目34番8号 大輝ビル2階",

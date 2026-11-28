@@ -15,15 +15,15 @@ export default async function DisclosurePage({ params }: PageProps<"/[lang]/disc
   const t = dict.disclosure;
   const r = dict.about.rows;
   const d = COMPANY.disclosure;
-  const validity =
-    COMPANY.licenseFrom && COMPANY.licenseUntil
-      ? `${COMPANY.licenseFrom} – ${COMPANY.licenseUntil}`
-      : null;
+  const span = (from: string | null, until: string | null) =>
+    from && until ? `${from} – ${until}` : null;
   const rows = [
     [r.operator, COMPANY.operator[lang]],
     [r.license, COMPANY.licenseNo],
-    [r.validity, validity],
+    [r.validity, span(COMPANY.licenseFrom, COMPANY.licenseUntil)],
     [r.scope, COMPANY.licenseScope?.[lang] ?? null],
+    [r.haken, COMPANY.hakenNo],
+    [r.hakenValidity, span(COMPANY.hakenFrom, COMPANY.hakenUntil)],
     [r.address, COMPANY.address?.[lang] ?? null],
     [r.office, COMPANY.office?.[lang] ?? null],
   ].filter((x): x is [string, string] => Boolean(x[1]));

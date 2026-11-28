@@ -56,6 +56,12 @@ export function SiteFooter({ lang, dict }: { lang: Locale; dict: Dictionary }) {
                   {dict.common.licenseLabel} {COMPANY.licenseNo}
                 </>
               ) : null}
+              {COMPANY.hakenNo ? (
+                <>
+                  <br />
+                  {dict.common.hakenLabel} {COMPANY.hakenNo}
+                </>
+              ) : null}
               {COMPANY.address ? (
                 <>
                   <br />

@@ -20,6 +20,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
     [t.rows.brand, t.brand],
     [t.rows.parent, COMPANY.parentBrand[lang]],
     [t.rows.license, COMPANY.licenseNo],
+    [t.rows.haken, COMPANY.hakenNo],
     [t.rows.scope, COMPANY.licenseScope?.[lang] ?? null],
     [t.rows.address, COMPANY.address?.[lang] ?? null],
     [t.rows.office, COMPANY.office?.[lang] ?? null],
