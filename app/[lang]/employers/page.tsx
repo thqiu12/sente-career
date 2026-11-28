@@ -26,7 +26,7 @@ export default async function EmployersPage({ params }: PageProps<"/[lang]/emplo
       <section>
         <div className="mx-auto flex max-w-[1240px] flex-col gap-11 px-5 py-20 sm:px-6">
           <SectionTitle eyebrow={t.whyEyebrow} title={t.whyTitle} />
-          <ul className="grid grid-cols-1 border-l border-t border-ink sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid grid-cols-1 border-l border-t border-ink sm:grid-cols-2">
             {t.why.map((w, i) => (
               <li key={w.title} className="flex flex-col gap-3 border-b border-r border-ink p-7">
                 <span className="font-display text-[14px] font-extrabold text-green-deep">
