@@ -18,6 +18,7 @@ const base: Company = {
     refundNote: { zh: "x", ja: "x" },
     placements: [{ fiscalYear: "2025", total: 1, indefinite: 1, leftWithin6m: 0 }],
   },
+  legalReviewed: true,
 };
 
 describe("launchBlockers", () => {
@@ -30,6 +31,8 @@ describe("launchBlockers", () => {
     expect(launchBlockers({ ...base, wechatQr: null, lineQr: "/line.png" })).toEqual([]));
   it("缺法定公开数据", () =>
     expect(launchBlockers({ ...base, disclosure: null })).toContain("職業紹介事業 情報提供数据"));
+  it("法务未确认", () =>
+    expect(launchBlockers({ ...base, legalReviewed: false })).toContain("隐私政策与利用规约的法务确认"));
   it("公开数据没有年度行也算缺", () =>
     expect(
       launchBlockers({ ...base, disclosure: { ...base.disclosure!, placements: [] } }),

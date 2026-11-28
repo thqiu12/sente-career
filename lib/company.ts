@@ -23,6 +23,8 @@ export type Company = {
   lineId: string | null;
   lineQr: string | null;
   disclosure: Disclosure | null;
+  /** 隐私政策与利用规约经法务确认后改为 true（页面上的「草案」提示随之消失）。 */
+  legalReviewed: boolean;
 };
 
 /**
@@ -41,4 +43,5 @@ export const COMPANY: Company = {
   lineId: null,
   lineQr: null,
   disclosure: null,
+  legalReviewed: false,
 };

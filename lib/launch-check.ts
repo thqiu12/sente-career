@@ -7,5 +7,6 @@ export function launchBlockers(c: Company): string[] {
   if (!c.wechatQr && !c.lineQr) out.push("微信或 LINE 二维码");
   if (!c.disclosure || c.disclosure.placements.length === 0)
     out.push("職業紹介事業 情報提供数据");
+  if (!c.legalReviewed) out.push("隐私政策与利用规约的法务确认");
   return out;
 }
