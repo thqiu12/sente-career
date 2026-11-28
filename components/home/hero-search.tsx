@@ -57,7 +57,7 @@ export function HeroSearch({
           aria-hidden={featured ? undefined : true}
           className="relative hidden min-h-[440px] flex-[1_1_360px] overflow-hidden bg-forest-2 md:block"
         >
-          <CheckerWave className="absolute -right-10 top-6 h-[110%] w-auto opacity-90" />
+          <CheckerWave className="absolute -right-10 top-6 h-[110%] w-auto" />
           <Stone className="absolute bottom-16 left-14 h-14 w-14" />
           <Stone variant="white" className="absolute bottom-36 left-36 h-10 w-10 opacity-90" />
           {featured ? (

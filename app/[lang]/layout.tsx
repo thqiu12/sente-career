@@ -17,7 +17,16 @@ const archivo = Archivo({
   display: "swap",
 });
 
-export const metadata = { metadataBase: new URL(SITE_URL) };
+// 内页标题自动加品牌后缀（首页与 layout 同一段，不套模板，用自己的完整标题）
+export async function generateMetadata({ params }: LayoutProps<"/[lang]">) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) return {};
+  const dict = await getDictionary(lang);
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { template: `%s｜${dict.meta.siteName}`, default: dict.meta.homeTitle },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#072c1a",

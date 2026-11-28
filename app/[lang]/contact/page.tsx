@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { PageHero } from "@/components/site/page-hero";
 import { COMPANY } from "@/lib/company";
+import { loadJob } from "@/lib/content/load";
 import { fmt } from "@/lib/i18n/format";
 import { resolvePage } from "@/lib/i18n/page";
 import { pageMetadata } from "@/lib/seo";
@@ -15,7 +16,9 @@ const pick = (v: string | string[] | undefined) => (typeof v === "string" && v ?
 export default async function ContactPage({ params, searchParams }: PageProps<"/[lang]/contact">) {
   const { dict } = await resolvePage(params);
   const sp = await searchParams;
-  const job = pick(sp.job);
+  // 只显示真实存在的岗位编号：不把网址参数原样回显，防止被拿来在官网上挂任意文字
+  const jobId = pick(sp.job);
+  const job = jobId ? loadJob(jobId)?.id : undefined;
   const employer = pick(sp.type) === "employer";
   const t = dict.contact;
   const channels = [

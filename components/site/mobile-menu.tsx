@@ -34,7 +34,7 @@ export function MobileMenu({
   }, [open]);
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button
         ref={buttonRef}
         type="button"
@@ -42,7 +42,7 @@ export function MobileMenu({
         aria-controls="mobile-menu"
         aria-label={open ? labels.close : labels.open}
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-12 w-12 items-center justify-center"
+        className="relative z-30 inline-flex h-12 w-12 items-center justify-center"
       >
         {open ? <X size={26} aria-hidden /> : <List size={26} aria-hidden />}
       </button>

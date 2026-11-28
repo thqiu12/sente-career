@@ -38,7 +38,7 @@ export function Tiers({ lang, dict }: { lang: Locale; dict: Dictionary }) {
                   </span>
                   <Stones filled={i + 1} dark={dark} />
                 </div>
-                <h3 className="font-serif-cjk text-[26px] font-black">{t.phase}</h3>
+                <h2 className="font-serif-cjk text-[26px] font-black">{t.phase}</h2>
                 <p className={`font-display text-[13px] font-bold tracking-[0.06em] ${dark ? "text-on-forest" : "text-muted"}`}>{t.en}</p>
                 <p className={`text-[15px] leading-[1.9] ${dark ? "text-on-forest" : "text-muted"}`}>{t.desc}</p>
                 <p className={`mt-auto flex justify-between gap-2 border-t pt-4 text-[14px] ${dark ? "border-forest-line" : "border-line"}`}>
