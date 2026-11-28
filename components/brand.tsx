@@ -35,20 +35,15 @@ export function SenteLockup({
   className?: string;
   tone?: "ink" | "paper";
 }) {
-  const text = tone === "ink" ? "text-ink" : "text-paper";
+  // 按 VI：标志 + 三行同色字标「SENTE / CAREER / 先手就職」
+  const text = tone === "ink" ? "text-ink" : "text-white";
   return (
     <span className={`inline-flex items-center gap-2.5 ${className ?? ""}`}>
-      <SenteMark className="h-7 w-auto" />
-      <span className="flex flex-col leading-[0.92]">
-        <span
-          className={`font-display text-[13px] font-extrabold tracking-[0.02em] ${text}`}
-        >
-          SENTE
-          <span className="ml-1 text-[var(--color-green-deep)]">CAREER</span>
-        </span>
-        <span className={`text-[15px] font-bold tracking-[0.06em] ${text}`}>
-          先手就职
-        </span>
+      <SenteMark className="h-9 w-auto" />
+      <span className={`flex flex-col leading-[1.02] ${text}`}>
+        <span className="font-display text-[12.5px] font-extrabold tracking-[0.04em]">SENTE</span>
+        <span className="font-display text-[12.5px] font-extrabold tracking-[0.04em]">CAREER</span>
+        <span className="text-[13px] font-bold tracking-[0.04em]">先手就職</span>
       </span>
     </span>
   );
