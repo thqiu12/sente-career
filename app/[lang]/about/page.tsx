@@ -20,7 +20,9 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
     [t.rows.brand, t.brand],
     [t.rows.parent, COMPANY.parentBrand[lang]],
     [t.rows.license, COMPANY.licenseNo],
+    [t.rows.scope, COMPANY.licenseScope?.[lang] ?? null],
     [t.rows.address, COMPANY.address?.[lang] ?? null],
+    [t.rows.office, COMPANY.office?.[lang] ?? null],
     [t.rows.representative, COMPANY.representative?.[lang] ?? null],
     [t.rows.founded, COMPANY.founded],
   ].filter((r): r is [string, string] => Boolean(r[1]));

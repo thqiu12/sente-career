@@ -46,7 +46,7 @@ export default function OpengraphImage() {
         </div>
 
         <div style={{ display: "flex", fontSize: 28, color: "#bfd3c7" }}>
-          Career support & recruitment in Japan · CCC Inc.
+          Career support & recruitment in Japan
         </div>
       </div>
     ),

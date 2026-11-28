@@ -52,7 +52,6 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
     description: dict.meta.homeDesc,
     areaServed: "JP",
     legalName: COMPANY.operator[lang],
-    parentOrganization: { "@type": "Organization", name: COMPANY.parentBrand[lang] },
     knowsLanguage: ["zh", "ja"],
   };
 

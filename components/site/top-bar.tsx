@@ -13,8 +13,8 @@ export function TopBar({ lang, dict }: { lang: Locale; dict: Dictionary }) {
         <p>
           {COMPANY.operator[lang]}
           {COMPANY.licenseNo ? (
-            <span className="ml-2">
-              · {dict.common.licenseLabel} {COMPANY.licenseNo}
+            <span className="ml-2 inline-block">
+              {dict.common.licenseLabel} <span className="whitespace-nowrap">{COMPANY.licenseNo}</span>
             </span>
           ) : null}
         </p>

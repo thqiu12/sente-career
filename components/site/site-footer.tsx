@@ -82,7 +82,7 @@ export function SiteFooter({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           </nav>
         </div>
         <p className="border-t border-forest-line pt-6 font-display text-[13px]">
-          © {new Date().getFullYear()} CCC Inc. · SENTE CAREER
+          © {new Date().getFullYear()} CCC株式会社
         </p>
       </div>
     </footer>
