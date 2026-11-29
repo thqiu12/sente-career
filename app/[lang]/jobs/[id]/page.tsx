@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/site/button";
-import { PlacementScopeNote } from "@/components/site/placement-scope-note";
+import { PlacementNote } from "@/components/site/placement-note";
 import { loadIndustries, loadJob, loadJobs } from "@/lib/content/load";
 import { locales } from "@/lib/i18n/config";
 import { fmt } from "@/lib/i18n/format";
@@ -64,7 +64,7 @@ export default async function JobPage({ params }: PageProps<"/[lang]/jobs/[id]">
         ))}
       </dl>
       <div className="whitespace-pre-line text-[16px] leading-[1.9]">{job.description[lang]}</div>
-      <PlacementScopeNote dict={dict} />
+      <PlacementNote dict={dict} />
       <aside className="on-dark flex flex-col gap-4 bg-forest p-8 text-white">
         <p className="text-[15px] leading-[1.9] text-on-forest">{t.askNote}</p>
         <Button href={localizedPath(lang, `/contact?job=${encodeURIComponent(job.id)}`)} variant="green" className="self-start">

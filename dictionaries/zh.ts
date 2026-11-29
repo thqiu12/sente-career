@@ -52,6 +52,7 @@ export const zh = {
     hakenLabel: "労働者派遣 許可番号",
     parentBy: "出品",
     phase2: "二期开放",
+    placementFree: "职业介绍不向求职者收费，知日塾生和其他求职者都一样。职业介绍与辅导课程相互独立。",
     placementScope: "职业介绍目前面向居住在日本的求职者。还在海外的，可以先使用辅导课程；面向海外求职者的职业介绍，在办完许可范围的届出后开放。",
     viewAll: "查看全部",
     readMore: "阅读",
@@ -176,7 +177,7 @@ export const zh = {
     tierCta: "咨询这一档",
     valueAddsLabel: "知日独家增值服务 · 入塾即享",
     valueAdds: ["企业研究资料", "OB / OG 分享会", "英语托业 / 托福课程"],
-    separationNote: "职业介绍与辅导课程相互独立：不购买课程也可以使用职业介绍，购买课程也不是获得岗位推荐的条件。",
+    separationNote: "不购买课程也可以使用职业介绍，购买课程也不是获得岗位推荐的条件。",
     tableTitle: "完整服务对照表",
     tableHead: ["课程与服务", "L1", "L2", "L3"],
     tableRows: [

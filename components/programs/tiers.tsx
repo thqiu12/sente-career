@@ -68,7 +68,7 @@ export function Tiers({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           </ul>
         </div>
 
-        <p className="border-l-4 border-green bg-white px-5 py-4 text-[15px] leading-[1.9]">{p.separationNote}</p>
+        <p className="border-l-4 border-green bg-white px-5 py-4 text-[15px] leading-[1.9]"><b>{dict.common.placementFree}</b> {p.separationNote}</p>
 
         <details className="group border border-ink bg-white">
           <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between px-6 text-[16px] font-bold">

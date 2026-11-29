@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { PageHero } from "@/components/site/page-hero";
-import { PlacementScopeNote } from "@/components/site/placement-scope-note";
+import { PlacementNote } from "@/components/site/placement-note";
 import { COMPANY } from "@/lib/company";
 import { loadJob } from "@/lib/content/load";
 import { fmt } from "@/lib/i18n/format";
@@ -38,7 +38,7 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
             </p>
           ) : null}
           {employer ? <p className="text-[15px] text-muted">{t.employerNote}</p> : null}
-          {employer ? null : <PlacementScopeNote dict={dict} />}
+          {employer ? null : <PlacementNote dict={dict} />}
           {channels.length ? (
             <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               {channels.map((c) => (
