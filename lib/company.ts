@@ -19,6 +19,12 @@ export type Company = {
   hakenUntil: string | null;
   /** 取扱職種の範囲等 */
   licenseScope: L10n | null;
+  /**
+   * 国外にわたる職業紹介（求职者在国外、求人企业在日本）是否已届出相手先国。
+   * 用户打算给还在中国的学生介绍工作（2026-11-30），但现行许可是「国内」：
+   * 届出完成前为 false，岗位页与咨询页显示对象说明；完成后改 true，并同步更新 licenseScope。
+   */
+  overseasPlacementFiled: boolean;
   /** 两张許可証共同的「事業所の所在地」，与公司所在地不同 */
   office: L10n | null;
   address: L10n | null;
@@ -53,6 +59,7 @@ export const COMPANY: Company = {
   hakenFrom: "2026-10-01",
   hakenUntil: "2029-09-30",
   licenseScope: { zh: "全职种 · 日本国内", ja: "全職種・国内" },
+  overseasPlacementFiled: false,
   address: {
     zh: "東京都新宿区高田馬場一丁目34番8号 大輝ビル2階",
     ja: "東京都新宿区高田馬場一丁目34番8号 大輝ビル2階",

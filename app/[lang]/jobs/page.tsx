@@ -3,6 +3,7 @@ import { JobCard } from "@/components/jobs/job-card";
 import { JobSearchForm } from "@/components/jobs/job-search-form";
 import { EmptyState } from "@/components/site/empty-state";
 import { PageHero } from "@/components/site/page-hero";
+import { PlacementScopeNote } from "@/components/site/placement-scope-note";
 import { loadIndustries, loadJobTypes, loadJobs, loadLocations } from "@/lib/content/load";
 import { filterJobs, type JobFilter } from "@/lib/content/query";
 import { fmt } from "@/lib/i18n/format";
@@ -44,6 +45,7 @@ export default async function JobsPage({ params, searchParams }: PageProps<"/[la
       </PageHero>
       <section>
         <div className="mx-auto flex max-w-[1240px] flex-col gap-6 px-5 py-14 sm:px-6">
+          <PlacementScopeNote dict={dict} />
           {jobs.length ? (
             <>
               <div className="flex flex-wrap items-center justify-between gap-4">

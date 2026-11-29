@@ -52,6 +52,7 @@ export const zh = {
     hakenLabel: "労働者派遣 許可番号",
     parentBy: "出品",
     phase2: "二期开放",
+    placementScope: "职业介绍目前面向居住在日本的求职者。还在海外的，可以先使用辅导课程；面向海外求职者的职业介绍，在办完许可范围的届出后开放。",
     viewAll: "查看全部",
     readMore: "阅读",
     backHome: "回到首页",

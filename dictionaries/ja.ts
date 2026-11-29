@@ -54,6 +54,7 @@ export const ja: Dictionary = {
     hakenLabel: "労働者派遣事業 許可番号",
     parentBy: "",
     phase2: "第2期公開予定",
+    placementScope: "職業紹介は、現在、日本国内にお住まいの方を対象としています。海外にお住まいの方は、サポートプログラムをご利用いただけます。海外在住の方への職業紹介は、取扱範囲の届出が完了した後に開始します。",
     viewAll: "すべて見る",
     readMore: "読む",
     backHome: "ホームへ戻る",
