@@ -1,0 +1,9 @@
+[
+  { "key": "it", "icon": "monitor", "name": { "zh": "IT · 通信", "ja": "IT・通信" }, "roles": { "zh": "工程师 · PM · 数据", "ja": "エンジニア・PM・データ" } },
+  { "key": "mfg", "icon": "gear", "name": { "zh": "制造 · 工程", "ja": "メーカー・技術" }, "roles": { "zh": "机械 · 电气 · 品质管理", "ja": "機械・電気・品質管理" } },
+  { "key": "finance", "icon": "chart", "name": { "zh": "金融 · 咨询", "ja": "金融・コンサル" }, "roles": { "zh": "银行 · 证券 · 战略咨询", "ja": "銀行・証券・戦略コンサル" } },
+  { "key": "trading", "icon": "truck", "name": { "zh": "商社 · 物流", "ja": "商社・物流" }, "roles": { "zh": "海外营业 · 贸易事务", "ja": "海外営業・貿易事務" } },
+  { "key": "consumer", "icon": "bag", "name": { "zh": "消费品 · 零售", "ja": "消費財・小売" }, "roles": { "zh": "市场 · 跨境电商 · 店铺管理", "ja": "マーケティング・越境EC・店舗運営" } },
+  { "key": "tourism", "icon": "building", "name": { "zh": "观光 · 酒店", "ja": "観光・ホテル" }, "roles": { "zh": "入境旅游 · 酒店运营", "ja": "インバウンド・ホテル運営" } },
+  { "key": "game_media", "icon": "game", "name": { "zh": "游戏 · 媒体", "ja": "ゲーム・メディア" }, "roles": { "zh": "本地化 · 运营 · 策划", "ja": "ローカライズ・運営・企画" } }
+]

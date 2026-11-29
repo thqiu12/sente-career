@@ -1,29 +1,36 @@
 @import "tailwindcss";
 
 /*
-  SENTE CAREER 先手就職 — tokens follow the business deck (PPT):
-  white-dominant pages, big vivid-green panels, heavy black type,
-  the descending checker wave, large rounded white cards.
+  SENTE CAREER 先手就職 — I 版设计令牌（G 行业顾问型视觉）：
+  深绿 forest 作深色区底，VI 品牌绿作强调与 CTA，衬线标题，直角细线分格。
+  品牌绿 #0EE278 不能当白底上的文字色（对比度不够），白底绿字用 green-deep。
 */
 @theme {
-  --color-ink: #111214;        /* 黑(文字) */
-  --color-ink-soft: #2a2c30;   /* 黑(柔·按钮悬停) */
-  --color-canvas: #ffffff;     /* 白(主底) */
-  --color-paper: #f4f6f3;      /* 浅灰绿(分区底) */
-  --color-paper-2: #e9ede8;    /* 浅灰绿(深) */
-  --color-green: #13dc79;      /* 先手绿(PPT 主绿,面板/图形) */
-  --color-green-bright: #13dc79;
-  --color-green-soft: #e4f9ee; /* 淡绿(PPT 淡棋格/卡片底) */
-  --color-green-deep: #07803f; /* 深绿(白底上的绿字,AA) */
-  --color-muted: #5f6460;      /* 次级文字 */
-  --color-muted-d: #5f6460;
+  --color-green: #0ee278;      /* VI 品牌绿(面板/图形/CTA 底) */
+  --color-green-deep: #0b6b3a; /* 白底上的绿字(AA) */
+  --color-green-soft: #e3fbee; /* 淡绿底 */
+  --color-forest: #072c1a;     /* 深绿(深色区底) */
+  --color-forest-2: #0e3d25;   /* 深绿区内的卡片 */
+  --color-forest-line: #1f4a32;
+  --color-on-forest: #bfd3c7;  /* 深绿底上的次级文字 */
+  --color-ink: #13221a;        /* 正文 */
+  --color-muted: #4d5e54;      /* 次级文字(AA) */
+  --color-canvas: #ffffff;
+  --color-paper: #f2f6f3;      /* 分区浅底 */
+  --color-line: #dde5e0;       /* 细线 */
+  --color-line-strong: #c9d6ce;
 
   --font-archivo: var(--font-archivo), "Archivo", system-ui, sans-serif;
-  --font-cjk: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC",
-    "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+  --font-cjk: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei",
+    "Source Han Sans SC", sans-serif;
+  --font-serif-cjk: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", serif;
+}
 
-  --radius-card: 20px;
-  --radius-panel: 32px;
+/* 日文页面换成日文字体栈（系统字体，不打包网页字体） */
+:lang(ja) {
+  --font-cjk: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic",
+    "Meiryo", sans-serif;
+  --font-serif-cjk: "Hiragino Mincho ProN", "Noto Serif JP", "Yu Mincho", serif;
 }
 
 * {
@@ -45,38 +52,56 @@ body {
 
 ::selection {
   background: var(--color-green);
-  color: var(--color-ink);
+  color: var(--color-forest);
 }
 
-/* keyboard focus: visible ring on every interactive element */
+/* 键盘焦点：所有可交互元素都有清晰的外框 */
 :focus-visible {
   outline: 2px solid var(--color-ink);
   outline-offset: 3px;
-  border-radius: 4px;
+}
+.on-dark :focus-visible,
+.on-dark:focus-visible {
+  outline-color: var(--color-green);
 }
 
-/* anchor targets clear the fixed nav */
 [id] {
-  scroll-margin-top: 84px;
+  scroll-margin-top: 96px;
 }
 
-/* Latin display / wordmark / numerals */
+/* 拉丁字标 / 数字 */
 .font-display {
   font-family: var(--font-archivo);
 }
 
-.tracking-display {
-  letter-spacing: -0.03em;
+/* 衬线标题（系统衬线栈） */
+.font-serif-cjk {
+  font-family: var(--font-serif-cjk);
 }
 
-/* green marker highlight behind heavy black type (deck-style) */
-.mark-green {
-  background: linear-gradient(transparent 52%, var(--color-green) 52%, var(--color-green) 92%, transparent 92%);
-  padding: 0 0.06em;
+/* 区块小标题：拉丁大写 + 宽字距 */
+.eyebrow {
+  font-family: var(--font-archivo);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
 }
 
-/* hero entrance — transform only, opacity stays 1 so it never delays LCP
-   and never hides content if JS fails to load */
+/* 跳到正文链接：平时隐藏，获得焦点时出现 */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -64px;
+  z-index: 100;
+  background: var(--color-green);
+  color: var(--color-forest);
+  padding: 12px 18px;
+  font-weight: 700;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .rise {
     animation: riseIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;

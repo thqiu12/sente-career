@@ -1,0 +1,11 @@
+[
+  { "key": "sales", "name": { "zh": "营业 · 海外营业", "ja": "営業・海外営業" } },
+  { "key": "engineer", "name": { "zh": "IT · 工程师", "ja": "ITエンジニア" } },
+  { "key": "mech", "name": { "zh": "机械 · 电气工程师", "ja": "機械・電気エンジニア" } },
+  { "key": "planning", "name": { "zh": "企画 · 市场", "ja": "企画・マーケティング" } },
+  { "key": "trade", "name": { "zh": "贸易 · 事务", "ja": "貿易・事務" } },
+  { "key": "consulting", "name": { "zh": "咨询", "ja": "コンサルタント" } },
+  { "key": "finance", "name": { "zh": "金融 · 财务", "ja": "金融・財務" } },
+  { "key": "hospitality", "name": { "zh": "酒店 · 观光服务", "ja": "ホテル・観光" } },
+  { "key": "localization", "name": { "zh": "翻译 · 本地化", "ja": "翻訳・ローカライズ" } }
+]
