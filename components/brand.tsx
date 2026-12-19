@@ -1,8 +1,8 @@
 import type { CSSProperties } from "react";
+import { MARK_BAND, MARK_STONE, WORDMARK } from "./brand-paths";
 
 /* ------------------------------------------------------------------ */
-/*  SENTE mark - a single rising "step" band + 落子 stone.             */
-/*  Faithful to the VI: one lane of the wave (领先一步) plus a dot.    */
+/*  SENTE 标志与完整标志：形状、间距、字标全部取自 VI 手册矢量。        */
 /* ------------------------------------------------------------------ */
 export function SenteMark({
   className,
@@ -13,21 +13,19 @@ export function SenteMark({
 }) {
   return (
     <svg
-      viewBox="0 0 72 44"
+      viewBox="0 0 88.13 61.1"
       className={className}
       role="img"
       aria-label="先手就职 SENTE"
       fill={color}
     >
-      {/* rising band: low-left, S-curve step up to the right */}
-      <path d="M0 30 L0 18 L26 18 C33 18 33 4 40 4 L60 4 L60 16 L42 16 C37 16 38 30 31 30 Z" />
-      {/* 落子 stone */}
-      <circle cx="50" cy="34" r="9" />
+      <path d={MARK_BAND} />
+      <circle {...MARK_STONE} />
     </svg>
   );
 }
 
-/* Full lockup: mark + SENTE / CAREER + 先手就職 */
+/* 完整标志：图形 + SENTE / CAREER / 先手就職（字标已转曲，颜色随 tone） */
 export function SenteLockup({
   className,
   tone = "ink",
@@ -35,17 +33,19 @@ export function SenteLockup({
   className?: string;
   tone?: "ink" | "paper";
 }) {
-  // 按 VI：标志 + 三行同色字标「SENTE / CAREER / 先手就職」
-  const text = tone === "ink" ? "text-ink" : "text-white";
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className ?? ""}`}>
-      <SenteMark className="h-9 w-auto" />
-      <span className={`flex flex-col leading-[1.02] ${text}`}>
-        <span className="font-display text-[12.5px] font-extrabold tracking-[0.04em]">SENTE</span>
-        <span className="font-display text-[12.5px] font-extrabold tracking-[0.04em]">CAREER</span>
-        <span className="text-[13px] font-bold tracking-[0.04em]">先手就職</span>
-      </span>
-    </span>
+    <svg
+      viewBox="0 0 188.1 61.1"
+      className={`${className ?? "h-9 w-auto"} ${tone === "ink" ? "text-ink" : "text-white"}`}
+      role="img"
+      aria-label="SENTE CAREER 先手就職"
+    >
+      <g fill="var(--color-green)">
+        <path d={MARK_BAND} />
+        <circle {...MARK_STONE} />
+      </g>
+      <path d={WORDMARK} fill="currentColor" />
+    </svg>
   );
 }
 
