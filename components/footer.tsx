@@ -1,4 +1,4 @@
-import { SenteMark } from "./brand";
+import { SenteLockup } from "./brand";
 
 const cols = [
   {
@@ -44,12 +44,7 @@ export function Footer() {
       <div className="mx-auto max-w-[1240px] px-5 py-16 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr]">
           <div>
-            <div className="flex items-center gap-3">
-              <SenteMark className="h-9 w-auto" />
-              <span className="font-display text-[26px] font-black tracking-display">
-                SENTE<span className="text-green">.</span>
-              </span>
-            </div>
+            <SenteLockup className="h-12 w-auto" />
             <p className="mt-5 text-[15px] font-black text-ink">
               先手就职,赢在起点
             </p>
