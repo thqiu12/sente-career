@@ -33,7 +33,7 @@ const cases = [
   },
   {
     who: "L 同学 · 理工本科",
-    start: "大三启动 L2",
+    start: "大三启动",
     result: "外资メーカー 内定",
   },
   {

@@ -4,9 +4,8 @@ const cols = [
   {
     h: "服务",
     links: [
-      { label: "L1 看清棋局", href: "#programs" },
-      { label: "L2 按谱落子", href: "#programs" },
-      { label: "L3 高手对弈", href: "#programs" },
+      { label: "基础录播课", href: "#programs" },
+      { label: "实战套餐", href: "#programs" },
       { label: "训练工具链", href: "#toolkit" },
     ],
   },

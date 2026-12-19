@@ -1,257 +1,145 @@
 import { Reveal } from "./reveal";
 import { Button } from "./button";
-import { BoardProgress } from "./brand";
 import { SectionHead } from "./section-head";
-import { CaretDown } from "@phosphor-icons/react/dist/ssr";
 
-type Tier = {
-  lv: string;
-  phase: string;
-  en: string;
-  desc: string;
-  validity: string;
-  price: string;
-  stones: number;
-  featured?: boolean;
-};
-
-const tiers: Tier[] = [
+/* 2026-12-19 起只卖这两种课程和单项加购，课程由知日株式会社提供并收费；旧 L1–L3 已停售。
+   课程里不放岗位推荐、实习匹配（职业安定法第32条の3）。 */
+const tiers = [
   {
-    lv: "L1",
-    phase: "看清棋局",
-    en: "Read the board · 诊断",
-    desc: "职业定位、目标行业判断、就职路径拆解。一次“就职方向体检”,先把方向拉清楚。",
-    validity: "启动诊断包",
-    price: "知日塾生免费",
-    stones: 1,
+    name: "基础录播课",
+    forWhom: "刚开始准备,想先弄懂流程",
+    price: "19,800",
+    items: ["录播课全部 8 个主题", "按自己的时间看"],
+    validity: "可看 1 年",
+    featured: false,
   },
   {
-    lv: "L2",
-    phase: "按谱落子",
-    en: "Play the moves · 标准",
-    desc: "ES、面试、GD、笔试、行业研究、AI 训练、商务日语的系统化闭环。一个就职季内集中完成。",
-    validity: "有效期半年",
-    price: "咨询顾问",
-    stones: 2,
-  },
-  {
-    lv: "L3",
-    phase: "高手对弈",
-    en: "Master's game · 强化",
-    desc: "面向咨询、外资、大手核心岗位。Case / Fit / GD 高频训练,叠加长期实习经历,跨季高强度冲刺。",
-    validity: "有效期一年",
-    price: "咨询顾问",
-    stones: 3,
+    name: "实战套餐",
+    forWhom: "马上要投 ES、要面试",
+    price: "98,000",
+    items: [
+      "录播课全部 8 个主题",
+      "方向面谈 2 次(1 对 1,60 分钟)",
+      "ES 添削 5 家公司",
+      "模拟面试 3 次(1 对 1,附书面反馈)",
+      "GD 小组练习 2 次",
+    ],
+    validity: "录播 1 年,辅导 6 个月",
     featured: true,
   },
 ];
 
-const valueAdds = [
-  "企业研究资料",
-  "OB / OG 分享会",
-  "内部推荐岗位",
-  "英语托业 / 托福课程",
+const topics = [
+  "日本就活的日程和选考流程",
+  "自我分析和职业方向",
+  "行业研究、企业研究的方法",
+  "履历书和 ES 怎么写",
+  "SPI、玉手箱等笔试入门",
+  "面试常见问题和商务日语",
+  "GD(小组讨论)怎么参加",
+  "用 AI 准备就活",
 ];
 
-const table = {
-  head: ["课程与服务", "L1", "L2", "L3"],
-  rows: [
-    ["职业定位规划", "方向建议", "6 次", "10 次"],
-    ["目标企业地图", "初步", "1 套", "不限"],
-    ["履历书 · 自己 PR", "-", "1 套", "3 套"],
-    ["ES 添削", "-", "10 社", "15 社"],
-    ["模拟面试", "-", "8 次", "12 次"],
-    ["GD 练习", "-", "4 次", "8 次"],
-    ["SPI / 玉手箱", "-", "4 次", "8 次"],
-    ["事业会社研究", "基础", "4 次", "4 次"],
-    ["咨询公司研究", "基础", "2 次", "2 次"],
-    ["AI 工具训练", "-", "2 次", "3 次"],
-    ["商务日语集训", "-", "1 期", "2 期"],
-    ["Case 专项 (1V1 Mock)", "-", "3 次", "10 次"],
-    ["Fit / 志望动机面试", "-", "-", "1 期"],
-    ["学长分享会", "公开场", "3 次", "不限"],
-    ["长期实习规划", "初步", "-", "不限"],
-    ["长期实习匹配", "-", "-", "不限"],
-  ],
-};
-
-function Stones({ filled, onGreen }: { filled: number; onGreen?: boolean }) {
-  return (
-    <span className="flex gap-1.5" aria-hidden>
-      {[0, 1, 2].map((i) => (
-        <span
-          key={i}
-          className={`h-3 w-3 rounded-full ${
-            i < filled ? (onGreen ? "bg-ink" : "bg-green") : "border-2 border-ink/20"
-          }`}
-        />
-      ))}
-    </span>
-  );
-}
+const addOns = [
+  ["模拟面试 1 次", "9,900 日元"],
+  ["方向面谈 1 次", "9,900 日元"],
+  ["ES 添削 1 家公司", "5,500 日元"],
+  ["GD 小组练习 1 次", "5,500 日元"],
+];
 
 export function Programs() {
   return (
     <section id="programs" className="bg-paper">
       <div className="mx-auto max-w-[1240px] px-5 py-24 sm:px-8 lg:py-32">
-        <div className="grid gap-10 lg:grid-cols-[1.45fr_1fr] lg:items-end">
-          <SectionHead
-            n="05"
-            label="课程体系"
-            title={
-              <>
-                把整局棋,
-                <br />
-                <span className="mark-green">拆成三步落子</span>。
-              </>
-            }
-            sub="从看清方向到高手对弈,三档服务对应就职布局的三个阶段。具体价格与方案,按你的年级与目标在咨询时定。"
-          />
-          <Reveal delay={0.1} className="hidden lg:block">
-            <BoardProgress className="ml-auto w-full max-w-[260px]" />
-          </Reveal>
-        </div>
+        <SectionHead
+          n="05"
+          label="课程与价格"
+          title={
+            <>
+              基础看录播,
+              <br />
+              <span className="mark-green">实战一对一</span>。
+            </>
+          }
+          sub="先用录播弄懂日本就活的流程和方法;要写 ES、要面试的时候,再请老师一对一辅导。"
+        />
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
+        <div className="mt-14 grid gap-6 lg:grid-cols-2">
           {tiers.map((t, i) => (
-            <Reveal key={t.lv} delay={i * 0.08}>
+            <Reveal key={t.name} delay={i * 0.08}>
               <article
-                className={`flex h-full flex-col rounded-[var(--radius-panel)] p-8 sm:p-9 ${
-                  t.featured ? "bg-green text-ink" : "bg-canvas text-ink"
+                className={`flex h-full flex-col rounded-[var(--radius-panel)] p-8 text-ink sm:p-9 ${
+                  t.featured ? "bg-green" : "bg-canvas"
                 }`}
               >
-                <div className="flex items-center justify-between">
-                  <span
-                    className={`font-display text-[13px] font-extrabold tracking-[0.22em] ${
-                      t.featured ? "text-ink" : "text-green-deep"
-                    }`}
-                  >
-                    {t.lv}
+                <h3 className="text-[30px] font-black">{t.name}</h3>
+                <p className="mt-1 text-[15px] text-ink/75">{t.forWhom}</p>
+                <p className="mt-6 flex flex-wrap items-baseline gap-2">
+                  <span className="font-display text-[44px] font-black leading-none tabular-nums">
+                    {t.price}
                   </span>
-                  <Stones filled={t.stones} onGreen={t.featured} />
-                </div>
-
-                <h3 className="mt-6 text-[30px] font-black">{t.phase}</h3>
-                <p
-                  className={`mt-1 text-[13.5px] tracking-[0.02em] ${
-                    t.featured ? "text-ink/65" : "text-ink/55"
-                  }`}
-                >
-                  {t.en}
+                  <span className="text-[14px] font-bold">日元(含税)</span>
                 </p>
-
-                <p
-                  className={`mt-5 flex-1 text-[15px] leading-relaxed ${
-                    t.featured ? "text-ink/85" : "text-ink/75"
-                  }`}
-                >
-                  {t.desc}
-                </p>
-
-                <div
-                  className={`mt-7 border-t pt-5 ${
-                    t.featured ? "border-ink/15" : "border-ink/10"
-                  }`}
-                >
-                  <p
-                    className={`text-[12.5px] ${
-                      t.featured ? "text-ink/65" : "text-ink/55"
-                    }`}
-                  >
+                <ul className="mt-6 space-y-2 text-[15.5px] leading-relaxed">
+                  {t.items.map((x) => (
+                    <li key={x} className="flex gap-2.5">
+                      <span
+                        aria-hidden
+                        className={`mt-[0.5em] h-2.5 w-2.5 shrink-0 rounded-full ${
+                          t.featured ? "bg-ink" : "bg-green"
+                        }`}
+                      />
+                      {x}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-auto pt-7">
+                  <p className="border-t border-ink/15 pt-5 text-[14px] font-bold">
                     {t.validity}
                   </p>
-                  <p
-                    className={`mt-1 text-[22px] font-black ${
-                      t.featured ? "text-ink" : "text-ink"
-                    }`}
+                  <Button
+                    href="#contact"
+                    variant={t.featured ? "primary" : "ghost-light"}
+                    className="mt-6 w-full"
                   >
-                    {t.price}
-                  </p>
+                    咨询课程
+                  </Button>
                 </div>
-
-                <Button
-                  href="#contact"
-                  variant={t.featured ? "primary" : "ghost-light"}
-                  className="mt-6 w-full"
-                >
-                  咨询这一档
-                </Button>
               </article>
             </Reveal>
           ))}
         </div>
 
-        {/* value-adds: 入塾即享 */}
         <Reveal delay={0.05}>
-          <div className="mt-6 flex flex-col gap-4 rounded-[var(--radius-card)] bg-canvas px-7 py-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-[14.5px] font-black text-ink">
-              知日独家增值服务 · 入塾即享
-            </p>
-            <ul className="flex flex-wrap gap-2">
-              {valueAdds.map((v) => (
-                <li
-                  key={v}
-                  className="rounded-full bg-green-soft px-3.5 py-1.5 text-[13.5px] font-bold text-ink"
-                >
-                  {v}
-                </li>
-              ))}
-            </ul>
+          <div className="mt-6 grid gap-10 rounded-[var(--radius-card)] bg-canvas p-7 sm:p-9 lg:grid-cols-2">
+            <div>
+              <h3 className="text-[18px] font-black">录播课的 8 个主题</h3>
+              <ol className="mt-4 list-decimal space-y-2 pl-5 text-[15px] leading-relaxed">
+                {topics.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ol>
+            </div>
+            <div>
+              <h3 className="text-[18px] font-black">单项加购(含税)</h3>
+              <dl className="mt-2 text-[15px]">
+                {addOns.map(([name, price]) => (
+                  <div
+                    key={name}
+                    className="flex justify-between gap-4 border-b border-ink/10 py-3"
+                  >
+                    <dt>{name}</dt>
+                    <dd className="font-bold tabular-nums">{price}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
         </Reveal>
 
-        {/* opt-in full comparison table */}
-        <Reveal delay={0.05}>
-          <details className="group mt-4 rounded-[var(--radius-card)] bg-canvas">
-            <summary className="flex cursor-pointer list-none items-center justify-between px-7 py-5 text-[15px] font-bold text-ink">
-              查看完整服务对照表
-              <CaretDown
-                size={18}
-                weight="bold"
-                className="text-ink/50 transition-transform duration-300 group-open:rotate-180"
-              />
-            </summary>
-            <div className="overflow-x-auto px-3 pb-3 sm:px-5 sm:pb-5">
-              <table className="w-full min-w-[560px] border-collapse text-left">
-                <thead>
-                  <tr className="text-[13px] text-ink/55">
-                    <th className="py-3 pl-4 font-semibold">{table.head[0]}</th>
-                    {table.head.slice(1).map((h) => (
-                      <th
-                        key={h}
-                        className="px-3 py-3 text-center font-display font-extrabold tracking-[0.1em] text-green-deep"
-                      >
-                        {h}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {table.rows.map((r) => (
-                    <tr
-                      key={r[0]}
-                      className="border-t border-ink/8 text-[14px]"
-                    >
-                      <td className="py-3 pl-4 pr-3 font-medium text-ink/85">
-                        {r[0]}
-                      </td>
-                      {r.slice(1).map((c, ci) => (
-                        <td
-                          key={ci}
-                          className={`px-3 py-3 text-center tabular-nums ${
-                            c === "-" ? "text-ink/25" : "text-ink/75"
-                          }`}
-                        >
-                          {c}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </details>
-        </Reveal>
+        <p className="mt-6 text-[14px] leading-relaxed text-ink/75">
+          课程由知日株式会社提供并收费。录播课正在制作,开课时间请向顾问确认。退款和中途解约的条件,以申请书面为准。课程不包含岗位推荐或内推,也不保证内定。
+        </p>
       </div>
     </section>
   );
