@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { MARK_BAND, MARK_STONE, WORDMARK } from "./brand-paths";
+import { MARK_BAND, MARK_STONE, WAVE_TILE, WORDMARK } from "./brand-paths";
 
 /* ------------------------------------------------------------------ */
 /*  SENTE 标志与完整标志：形状、间距、字标全部取自 VI 手册矢量。        */
@@ -75,9 +75,7 @@ export function Stone({
 }
 
 /* ------------------------------------------------------------------ */
-/*  CheckerWave — faithful reproduction of the VI / deck motif:         */
-/*  stacked green bands that step up/down at aligned seams, interlocking */
-/*  with the white gaps into a woven checkerboard of rounded squares.    */
+/*  CheckerWave：VI 手册的波纹图案，往右上走。单格用手册原始矢量。      */
 /* ------------------------------------------------------------------ */
 export function CheckerWave({
   className,
@@ -90,77 +88,24 @@ export function CheckerWave({
   lanes?: number;
   style?: CSSProperties;
 }) {
-  const c = 70; // cell size (ribbon thickness = gap = step drop)
-  const flat = c * 1.45; // flat run before each step
-  const s = c * 0.62; // short, steep S-step (as in the deck)
-  const P = flat + s; // horizontal period of one step
-  const e = s * 0.62; // long handles => rounded shoulders
-  const W = Math.round(7.4 * c); // ~518
-  const phase = flat * 0.5;
-  // number of S-steps a ribbon makes across W => how far it falls
-  let steps = 0;
-  for (let x = phase; x < W; x += P) steps++;
-  const drop = steps * c;
-  // a finite bundle of `lanes` ribbons => descending parallelogram, as in the deck
-  const H = (2 * lanes - 1) * c + drop;
-
-  // one descending-staircase ribbon (thickness c) as a closed path
-  const ribbon = (startY: number, phase: number) => {
-    // top-edge anchors: [x, y, isCurve(from previous)]
-    const a: [number, number, boolean][] = [[0, startY, false]];
-    let x = phase > 0 ? phase : 0;
-    let y = startY;
-    if (phase > 0) a.push([phase, y, false]);
-    while (x < W) {
-      const xe = Math.min(x + s, W);
-      a.push([xe, y + c, true]); // S-curve down by c
-      y += c;
-      x = xe;
-      if (x >= W) break;
-      const xf = Math.min(x + flat, W);
-      a.push([xf, y, false]); // flat run
-      x = xf;
-    }
-    if (a[a.length - 1][0] < W) a.push([W, y, false]);
-
-    // forward (top edge)
-    let d = `M${a[0][0]} ${a[0][1].toFixed(1)}`;
-    for (let i = 1; i < a.length; i++) {
-      const [x1, y1] = a[i - 1];
-      const [x2, y2, curve] = a[i];
-      d += curve
-        ? ` C${(x1 + (x2 - x1) * 0.0 + e).toFixed(1)} ${y1.toFixed(1)} ${(x2 - e).toFixed(1)} ${y2.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`
-        : ` L${x2.toFixed(1)} ${y2.toFixed(1)}`;
-    }
-    // reverse (bottom edge, offset +c)
-    const last = a[a.length - 1];
-    d += ` L${last[0].toFixed(1)} ${(last[1] + c).toFixed(1)}`;
-    for (let i = a.length - 1; i > 0; i--) {
-      const [x1, y1] = a[i - 1];
-      const [x2, y2, curve] = a[i];
-      d += curve
-        ? ` C${(x2 - e).toFixed(1)} ${(y2 + c).toFixed(1)} ${(x1 + e).toFixed(1)} ${(y1 + c).toFixed(1)} ${x1.toFixed(1)} ${(y1 + c).toFixed(1)}`
-        : ` L${x1.toFixed(1)} ${(y1 + c).toFixed(1)}`;
-    }
-    return d + " Z";
-  };
-
-  const paths: string[] = [];
-  // parallel ribbons spaced 2 cells apart, all stepping at the same x:
-  // each row alternates green/white => the deck checkerboard
-  for (let k = 0; k < lanes; k++) paths.push(ribbon(k * 2 * c, phase));
-
+  const cols = 2;
+  const rows = lanes + 2;
+  const w = 204.21;
+  const pitch = 101.95;
+  const tiles: [number, number][] = [];
+  for (let c = 0; c < cols; c++)
+    for (let r = 0; r < rows; r++) if (c + r > 0) tiles.push([c, r]); // 左上角空一格，和手册封面一样成台阶
   return (
     <svg
-      viewBox={`0 0 ${W} ${H}`}
+      viewBox={`0 0 ${cols * w} ${(rows * pitch + 1.9).toFixed(1)}`}
       className={className}
       style={style}
       fill={color}
       aria-hidden
       preserveAspectRatio="xMidYMid meet"
     >
-      {paths.map((d, i) => (
-        <path key={i} d={d} />
+      {tiles.map(([c, r]) => (
+        <path key={`${c}-${r}`} d={WAVE_TILE} transform={`translate(${c * w} ${(r * pitch).toFixed(2)})`} />
       ))}
     </svg>
   );
