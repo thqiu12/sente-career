@@ -3,53 +3,36 @@ import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { localizedPath } from "@/lib/i18n/paths";
 
-function Stones({ filled, dark }: { filled: number; dark?: boolean }) {
-  return (
-    <span className="flex gap-1.5" aria-hidden>
-      {[0, 1, 2].map((i) => (
-        <span
-          key={i}
-          className={`h-3 w-3 rounded-full ${
-            i < filled ? "bg-green" : dark ? "border-2 border-white/30" : "border-2 border-ink/20"
-          }`}
-        />
-      ))}
-    </span>
-  );
-}
-
-/** 三档课程卡 + 知日增值 + 完整对照表（<details> 展开）。 */
+/** 两种课程 + 录播主题 + 单项加购。课程由知日株式会社提供，与 CCC 的职业介绍分开。 */
 export function Tiers({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const p = dict.programs;
   return (
     <section className="bg-paper">
       <div className="mx-auto flex max-w-[1240px] flex-col gap-10 px-5 py-20 sm:px-6">
-        <ul className="grid grid-cols-1 border-l border-t border-ink lg:grid-cols-3">
+        <ul className="grid grid-cols-1 border-l border-t border-ink lg:grid-cols-2">
           {p.tiers.map((t, i) => {
-            const dark = i === 2;
+            const dark = i === 1;
             return (
               <li
-                key={t.lv}
+                key={t.name}
                 className={`flex flex-col gap-4 border-b border-r border-ink p-8 sm:p-9 ${dark ? "on-dark bg-forest text-white" : "bg-white"}`}
               >
-                <div className="flex items-center justify-between">
-                  <span className={`font-display text-[40px] font-extrabold leading-none ${dark ? "text-green" : ""}`}>
-                    {t.lv}
-                  </span>
-                  <Stones filled={i + 1} dark={dark} />
-                </div>
-                <h2 className="font-serif-cjk text-[26px] font-black">{t.phase}</h2>
-                <p className={`font-display text-[13px] font-bold tracking-[0.06em] ${dark ? "text-on-forest" : "text-muted"}`}>{t.en}</p>
-                <p className={`text-[15px] leading-[1.9] ${dark ? "text-on-forest" : "text-muted"}`}>{t.desc}</p>
-                <p className={`mt-auto flex justify-between gap-2 border-t pt-4 text-[14px] ${dark ? "border-forest-line" : "border-line"}`}>
-                  <span>{t.validity}</span>
-                  <span className="font-bold">{t.price}</span>
+                <h2 className="font-serif-cjk text-[26px] font-black">{t.name}</h2>
+                <p className={`text-[15px] ${dark ? "text-on-forest" : "text-muted"}`}>{t.forWhom}</p>
+                <p className="flex flex-wrap items-baseline gap-2">
+                  <span className={`font-display text-[40px] font-extrabold leading-none tabular-nums ${dark ? "text-green" : ""}`}>{t.price}</span>
+                  <span className="text-[14px]">{p.yen}</span>
                 </p>
-                <Button
-                  href={localizedPath(lang, "/contact")}
-                  variant={dark ? "green" : "forest"}
-                  className="mt-2"
-                >
+                <ul className="flex flex-col gap-2 text-[15px] leading-[1.8]">
+                  {t.items.map((x) => (
+                    <li key={x} className="flex gap-2.5">
+                      <span aria-hidden className="mt-[0.55em] h-2.5 w-2.5 shrink-0 rounded-full bg-green" />
+                      {x}
+                    </li>
+                  ))}
+                </ul>
+                <p className={`mt-auto border-t pt-4 text-[14px] ${dark ? "border-forest-line" : "border-line"}`}>{t.validity}</p>
+                <Button href={localizedPath(lang, "/contact")} variant={dark ? "green" : "forest"} className="mt-2">
                   {p.tierCta}
                 </Button>
               </li>
@@ -57,52 +40,30 @@ export function Tiers({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           })}
         </ul>
 
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border border-line bg-white px-6 py-5">
-          <b className="text-[15px]">{p.valueAddsLabel}</b>
-          <ul className="flex flex-wrap gap-2">
-            {p.valueAdds.map((v) => (
-              <li key={v} className="bg-green-soft px-3 py-1.5 text-[14px]">
-                {v}
-              </li>
-            ))}
-          </ul>
+        <div className="grid grid-cols-1 gap-10 border border-line bg-white p-6 sm:p-9 lg:grid-cols-2">
+          <div>
+            <h3 className="text-[18px] font-bold">{p.topicsTitle}</h3>
+            <ol className="mt-4 flex list-decimal flex-col gap-2 pl-5 text-[15px] leading-[1.8]">
+              {p.topics.map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ol>
+          </div>
+          <div>
+            <h3 className="text-[18px] font-bold">{p.addOnsTitle}</h3>
+            <dl className="mt-4 text-[15px]">
+              {p.addOns.map(([name, price]) => (
+                <div key={name} className="flex justify-between gap-4 border-b border-line py-3">
+                  <dt>{name}</dt>
+                  <dd className="font-bold tabular-nums">{price}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
 
         <p className="border-l-4 border-green bg-white px-5 py-4 text-[15px] leading-[1.9]"><b>{dict.common.placementFree}</b> {p.separationNote}</p>
-
-        <details className="group border border-ink bg-white">
-          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between px-6 text-[16px] font-bold">
-            {p.tableTitle}
-            <span aria-hidden className="transition-transform group-open:rotate-180">▾</span>
-          </summary>
-          <div className="overflow-x-auto border-t border-ink">
-            <table className="w-full min-w-[560px] border-collapse text-[14px]">
-              <thead>
-                <tr className="bg-forest text-white">
-                  {p.tableHead.map((h, i) => (
-                    <th key={h} scope="col" className={`px-4 py-3 font-bold ${i === 0 ? "text-left" : "text-center"}`}>
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {p.tableRows.map((r) => (
-                  <tr key={r[0]} className="border-b border-line">
-                    <th scope="row" className="px-4 py-3 text-left font-medium">
-                      {r[0]}
-                    </th>
-                    {r.slice(1).map((c, i) => (
-                      <td key={i} className={`px-4 py-3 text-center ${c === "-" ? "text-muted" : ""}`}>
-                        {c}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </details>
+        <p className="text-[14px] leading-[1.9] text-muted">{p.provider}</p>
       </div>
     </section>
   );

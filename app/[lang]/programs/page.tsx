@@ -1,4 +1,3 @@
-import { BoardProgress } from "@/components/brand";
 import { ClosingCta } from "@/components/home/closing-cta";
 import { Faq, Moat, Process, Toolkit, TwoPaths } from "@/components/programs/story";
 import { Tiers } from "@/components/programs/tiers";
@@ -16,16 +15,7 @@ export default async function ProgramsPage({ params }: PageProps<"/[lang]/progra
   const p = dict.programs;
   return (
     <>
-      <PageHero
-        eyebrow={p.eyebrow}
-        title={p.title}
-        sub={p.sub}
-        aside={
-          <div className="hidden bg-white p-6 lg:block">
-            <BoardProgress className="w-[200px]" />
-          </div>
-        }
-      />
+      <PageHero eyebrow={p.eyebrow} title={p.title} sub={p.sub} />
       <Tiers lang={lang} dict={dict} />
       <TwoPaths lang={lang} dict={dict} />
       <Moat dict={dict} />

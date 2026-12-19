@@ -81,7 +81,7 @@ export function Toolkit({ dict }: { dict: Dictionary }) {
     <section>
       <div className="mx-auto flex max-w-[1240px] flex-col gap-11 px-5 py-20 sm:px-6 sm:py-26">
         <SectionTitle eyebrow={t.eyebrow} title={t.title} sub={t.sub} />
-        <ul className="grid grid-cols-1 border-l border-t border-line-strong sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 border-l border-t border-line-strong sm:grid-cols-2 lg:grid-cols-4">
           {t.items.map((it, i) => (
             <li key={it.title} className="flex flex-col gap-2.5 border-b border-r border-line-strong p-7">
               <span className="font-display text-[13px] font-extrabold text-green-deep">
@@ -104,7 +104,7 @@ export function Process({ dict }: { dict: Dictionary }) {
     <section className="bg-paper">
       <div className="mx-auto flex max-w-[1240px] flex-col gap-11 px-5 py-20 sm:px-6 sm:py-26">
         <SectionTitle eyebrow={t.eyebrow} title={t.title} />
-        <ol className="grid grid-cols-1 border-t-4 border-ink sm:grid-cols-2 lg:grid-cols-5">
+        <ol className="grid grid-cols-1 border-t-4 border-ink sm:grid-cols-2 lg:grid-cols-4">
           {t.steps.map((s, i) => (
             <li key={s.title} className="flex flex-col gap-2.5 border-b border-r border-line bg-white px-5 pb-7 pt-6">
               <span className="font-display text-[22px] font-extrabold text-green-deep">
