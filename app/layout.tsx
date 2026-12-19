@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "先手就职 SENTE CAREER｜赢在起点",
     description:
-      "从私塾/语校阶段提前一到两年落子。覆盖商务日语、长期实习、咨询与事业会社专项的日本就职全链路训练。",
+      "从私塾/语校阶段提前一到两年落子。覆盖 ES、面试、GD、笔试与商务日语的日本就职训练。",
     url: SITE_URL,
     siteName: SITE_NAME,
     type: "website",

@@ -16,18 +16,6 @@ const usps = [
     them: "只教简历与面试技巧",
     us: "覆盖日企邮件、会议、面试真实场景,解决“过了 N1 却不会工作”。",
   },
-  {
-    n: "03",
-    title: "长期实习",
-    them: "没有真实资源,或仅短期参观",
-    us: "提供 3-6 个月长期实习与官方证明,补齐留学生最大的简历短板。",
-  },
-  {
-    n: "04",
-    title: "咨询专精",
-    them: "泛泛而谈各行业",
-    us: "咨询 Case、事业会社企画专项体系训练,锁定高溢价高难度岗位。",
-  },
 ];
 
 /* 03 — full green deck panel with white rounded cards */
@@ -46,7 +34,7 @@ export function Moat() {
           label="为什么是先手"
           title={
             <>
-              四件事,
+              两件事,
               <br className="sm:hidden" />
               速成班抄不动。
             </>

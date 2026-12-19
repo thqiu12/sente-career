@@ -19,19 +19,9 @@ const items = [
     desc: "理解日企 ES 的题型、表达结构、字数限制与志望动机深度。",
   },
   {
-    title: "Logical Thinking · Case Book",
-    sub: "Case 专项 / GD",
-    desc: "系统训练 MECE、逻辑树、Fermi 与 Case 拆解。",
-  },
-  {
     title: "SPI / 玉手箱对策",
     sub: "笔试题型与节奏",
     desc: "提前熟悉笔试题型、时间分配,语言与非语言备考有序推进。",
-  },
-  {
-    title: "外资系企业地图",
-    sub: "Top 106 投递地图",
-    desc: "咨询 / 金融 / メーカー / IT 企业群,辅助建立投递优先级。",
   },
 ];
 
@@ -52,9 +42,9 @@ export function Toolkit() {
           sub="从模板、题库、案例,到行业图谱与笔试资料,每一步落子背后都有可复用的训练工具。"
         />
 
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {/* feature statement cell */}
-          <Reveal className="sm:col-span-2 lg:col-span-2">
+          <Reveal className="sm:col-span-2 lg:col-span-3">
             <div className="relative flex h-full min-h-[240px] flex-col justify-end overflow-hidden rounded-[var(--radius-panel)] bg-green p-8 text-ink sm:p-10">
               <CheckerWave
                 className="pointer-events-none absolute -right-8 -top-16 h-[300px] w-auto opacity-30"
