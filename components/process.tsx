@@ -33,9 +33,9 @@ export function Process() {
             {/* left green panel — deck "目录" style */}
             <div className="relative overflow-hidden bg-green p-10 text-ink sm:p-12 lg:p-14">
               <CheckerWave
-                className="pointer-events-none absolute -bottom-12 -right-12 h-[300px] w-auto opacity-40"
+                className="pointer-events-none absolute -bottom-6 -right-10 h-[150px] w-auto opacity-40"
                 color="var(--color-canvas)"
-                lanes={5}
+                lanes={2}
               />
               <div className="relative flex items-end gap-4">
                 <span aria-hidden className="font-display text-[64px] font-black leading-[0.8] tracking-display sm:text-[84px]">

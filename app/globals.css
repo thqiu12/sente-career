@@ -11,8 +11,8 @@
   --color-canvas: #ffffff;     /* 白(主底) */
   --color-paper: #f4f6f3;      /* 浅灰绿(分区底) */
   --color-paper-2: #e9ede8;    /* 浅灰绿(深) */
-  --color-green: #13dc79;      /* 先手绿(PPT 主绿,面板/图形) */
-  --color-green-bright: #13dc79;
+  --color-green: #0ee278;      /* 先手绿(PPT 主绿,面板/图形) */
+  --color-green-bright: #0ee278;
   --color-green-soft: #e4f9ee; /* 淡绿(PPT 淡棋格/卡片底) */
   --color-green-deep: #07803f; /* 深绿(白底上的绿字,AA) */
   --color-muted: #5f6460;      /* 次级文字 */
